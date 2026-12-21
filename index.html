@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>רוטמן פתרונות טכנולוגיים – חשבוניות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f12);--ink:light-dark(#0b0b0b,#f1f1f1);--mute:light-dark(#5b5b5b,#a3a8ae);--line:light-dark(#e6e6e6,#262a30);--field:light-dark(#b8f5d0,#0f3a26);--acc:light-dark(#087443,#7ef0b4);--warn:light-dark(#a14600,#ffb27a);--card:light-dark(#f6f6f6,#15181d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+button,select,input,textarea{font:inherit;font-size:16px;border-radius:10px}
+button,select,input{min-height:44px}
+button{background:var(--ink);color:var(--bg);border:0;padding:0 18px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+select,input,textarea{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+textarea{padding:10px;line-height:1.5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--acc)}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--field);padding:20px 0 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;margin-bottom:10px}
+.brand small{display:block;font-size:12px;font-weight:500;opacity:.75;line-height:1}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0 0 14px;max-width:62ch}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:transparent;color:var(--ink);border-radius:10px 10px 0 0;padding:0 16px;flex:none}
+nav button[aria-selected=true]{background:var(--bg)}
+
+.card{background:var(--card);border-radius:12px;padding:14px;margin:14px 0}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end;margin:16px 0 8px}
+#status{min-height:26px;margin:8px 0;font-weight:600}
+#status.err{color:var(--warn)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.chips button{min-height:38px;font-size:14px;padding:0 14px;flex:none;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.check{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px;cursor:pointer;margin:0}
+.check input{width:22px;height:22px;min-height:0;accent-color:var(--acc);flex:none}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;border-bottom:1px solid var(--line);padding:14px 0}
+.item.sel{background:linear-gradient(90deg,transparent,var(--card) 30%)}
+.item h3{margin:0;font-size:17px;line-height:1.3;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.amt{font-size:19px;font-weight:800;color:var(--acc);margin-inline-start:auto}
+.meta{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;border:1px solid var(--line);color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.row button{min-height:36px;font-size:14px;padding:0 12px}
+.empty{padding:28px 0;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.person{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}
+.person b{display:block}
+
+#selbar{position:fixed;inset-inline:0;bottom:0;background:var(--ink);color:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+#selbar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#selbar b{flex:1}
+#selbar button{background:var(--field);color:#0b0b0b}
+#selbar button.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+#dlg{position:fixed;inset:0;background:rgb(0 0 0 / .45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+#dlg[hidden]{display:none}
+.sheet{background:var(--bg);width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 4px}
+.who label{font-weight:400;display:flex;gap:10px;align-items:center;min-height:44px;margin:0;border-bottom:1px solid var(--line)}
+.who input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--acc)}
+.files{font-size:14px;margin:6px 0 0;padding-inline-start:20px}
+.warn{color:var(--warn);font-weight:600;font-size:14px;margin:6px 0 0}
+@media(min-width:700px){#dlg{align-items:center}.sheet{border-radius:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0b0b0b"/><path d="M9 7h12v16l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z" fill="#b8f5d0"/><path d="M12 12h6M12 15.5h6" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/></svg><span>רוטמן<small>פתרונות טכנולוגיים</small></span></div>
+    <h1>החשבוניות שלך מ-Gmail</h1>
+    <p>מתחברים עם חשבון Google, האפליקציה מוצאת את החשבוניות והקבלות, ואתה בוחר מה לשלוח ולמי. הכול קורה בדפדפן שלך.</p>
+    <nav role="tablist">
+      <button role="tab" id="tab-list" aria-selected="true">חשבוניות</button>
+      <button role="tab" id="tab-people" aria-selected="false">נמענים</button>
+      <button role="tab" id="tab-sent" aria-selected="false">נשלחו</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="setup" class="card" hidden>
+  <label for="cid">Client ID של Google (רק לבעל האתר, פעם אחת)</label>
+  <input id="cid" dir="ltr" placeholder="1234567890-xxxx.apps.googleusercontent.com">
+  <div class="row"><button id="saveCid">שמירה</button></div>
+</section>
+
+<section id="view-list">
+  <div class="card" id="login">
+    <div class="row" style="margin:0">
+      <button id="connect" disabled>התחברות עם Google</button>
+      <button id="logout" class="ghost" hidden>התנתקות</button>
+    </div>
+    <p class="small" id="who" style="margin:8px 0 0">האפליקציה מבקשת הרשאה לקרוא מיילים ולשלוח מייל בשמך. היא שולחת רק כשאתה לוחץ "שליחה".</p>
+  </div>
+  <div class="bar" id="controls" hidden>
+    <div><label for="range">סריקה לאחור</label>
+      <select id="range"><option value="1m">חודש</option><option value="3m" selected>3 חודשים</option><option value="6m">חצי שנה</option><option value="1y">שנה</option></select></div>
+    <div><label for="month">חודש</label><select id="month"><option value="">כל החודשים</option></select></div>
+    <div><button id="scan" style="width:100%">סריקת Gmail</button></div>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="chips" id="filters" hidden>
+    <button data-f="all" aria-pressed="true">הכל</button>
+    <button data-f="unsent" aria-pressed="false">לא נשלחו</button>
+    <button data-f="sent" aria-pressed="false">נשלחו</button>
+  </div>
+  <div class="listhead" id="listhead" hidden>
+    <label class="check"><input type="checkbox" id="all"> סימון כל המוצגים</label>
+    <button id="csv" class="ghost" style="min-height:38px;font-size:14px">ייצוא לאקסל</button>
+  </div>
+  <section id="list"></section>
+  <p class="small" style="margin:24px 0 110px">הסכומים הם הערכה מתוך טקסט המייל. הקובץ המצורף הוא המקור, וכדאי לבדוק אותו לפני ששולחים.</p>
+</section>
+
+<section id="view-people" hidden>
+  <h2>נמענים</h2>
+  <p class="small">האנשים שאפשר לשלוח אליהם חשבוניות. הרשימה נשמרת בדפדפן הזה.</p>
+  <form class="card" id="pForm">
+    <div class="grid2">
+      <div><label for="pName">שם</label><input id="pName" required placeholder="למשל: רו״ח כהן"></div>
+      <div><label for="pEmail">אימייל</label><input id="pEmail" type="email" dir="ltr" required placeholder="name@example.com"></div>
+    </div>
+    <div class="row"><button type="submit">הוספה</button></div>
+  </form>
+  <div id="people"></div>
+</section>
+
+<section id="view-sent" hidden>
+  <h2>נשלחו</h2>
+  <div id="sent"></div>
+</section>
+</main>
+
+<div id="selbar" hidden><div class="wrap"><b id="selText"></b><button class="ghost" id="selClear">ביטול</button><button id="selSend">שליחה…</button></div></div>
+
+<div id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <div class="sheet">
+    <h2 id="dlgTitle">שליחת חשבוניות</h2>
+    <p class="small" id="dlgSum"></p>
+    <label>למי לשלוח</label>
+    <div class="who" id="dlgWho"></div>
+    <div class="grid2" style="margin-top:8px">
+      <div><label for="nName">נמען חדש: שם</label><input id="nName" placeholder="לא חובה"></div>
+      <div><label for="nEmail">אימייל</label><input id="nEmail" type="email" dir="ltr" placeholder="name@example.com"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="nSave" checked> לשמור את הנמען החדש ברשימה</label>
+    <div style="margin-top:8px"><label for="dSubject">נושא</label><input id="dSubject"></div>
+    <div style="margin-top:8px"><label for="dBody">תוכן המייל</label><textarea id="dBody" rows="8"></textarea></div>
+    <p style="margin:10px 0 0;font-weight:600">קבצים שיצורפו</p>
+    <ul class="files" id="dFiles"></ul>
+    <p id="dStatus" class="warn" role="status"></p>
+    <div class="row" style="margin-top:12px"><button id="dSend">שליחה מה-Gmail שלי</button><button id="dCancel" class="ghost">ביטול</button></div>
+  </div>
+</div>
+
+<script>
+{
+// ===== הגדרה: הדבק כאן את ה-Client ID מ-Google Cloud =====
+const CLIENT_ID = '';
+const SCOPES = 'https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send';
+const API = 'https://gmail.googleapis.com/gmail/v1/users/me';
+const UPLOAD = 'https://gmail.googleapis.com/upload/gmail/v1/users/me/messages/send?uploadType=media';
+const QUERY = '{חשבונית קבלה "חשבונית מס" "חשבונית מס קבלה" "חשבון עסקה" invoice receipt}';
+const KW_RE = /חשבונית|קבלה|חשבון עסקה|invoice|receipt/i;
+const MAX = 80, MAX_MAIL = 24 * 1024 * 1024;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const status = (t, err) => { $('status').textContent = t; $('status').className = err ? 'err' : '' };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('rotman_' + k); return v == null ? d : JSON.parse(v) } catch { return d } },
+  set(k, v) { try { localStorage.setItem('rotman_' + k, JSON.stringify(v)) } catch {} }
+};
+
+let token = null, tokenClient = null, me = '', busy = false, filter = 'all';
+let items = [];                                 // {key, id, threadId, subject, from, date, body, amount, file:{name,type,attId}}
+const selected = new Set();
+const files = new Map();                        // key -> {b64, size, type}
+let people = store.get('people', []);           // [{name,email}]
+let sentMap = store.get('sent', {});            // key -> [{email,name,at}]
+let log = store.get('log', []);                 // [{to,subject,count,at}]
+let hidden = new Set(store.get('hidden', []));
+
+// ===== התחברות =====
+const clientId = () => CLIENT_ID || store.get('cid', '');
+function initAuth() {
+  const id = clientId();
+  $('setup').hidden = !!id;
+  if (!id) { status('בעל האתר צריך להגדיר Client ID של Google.', true); return }
+  if (!window.google?.accounts?.oauth2) { setTimeout(initAuth, 200); return }
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: id, scope: SCOPES,
+    callback: async r => {
+      if (r.error) { status('ההתחברות לא הושלמה: ' + r.error, true); return }
+      if (!google.accounts.oauth2.hasGrantedAnyScope(r, 'https://www.googleapis.com/auth/gmail.readonly')) { status('צריך לסמן את ההרשאה לקריאת מיילים. נסה שוב.', true); return }
+      token = r.access_token;
+      try { me = (await api('/profile')).emailAddress } catch {}
+      showLogged(true);
+      if (!items.length) scan();
+    },
+    error_callback: e => status('חלון ההתחברות נסגר או נחסם (' + (e?.type || 'שגיאה') + ').', true)
+  });
+  $('connect').disabled = false;
+  status('');
+}
+function showLogged(on) {
+  $('logout').hidden = !on; $('controls').hidden = !on; $('filters').hidden = !on; $('listhead').hidden = !on;
+  $('connect').textContent = on ? 'התחברות מחדש' : 'התחברות עם Google';
+  $('who').textContent = on ? `מחובר: ${me}` : 'האפליקציה מבקשת הרשאה לקרוא מיילים ולשלוח מייל בשמך. היא שולחת רק כשאתה לוחץ "שליחה".';
+}
+async function api(path, opts = {}) {
+  const r = await fetch(path.startsWith('http') ? path : API + path, { ...opts, headers: { Authorization: 'Bearer ' + token, ...(opts.headers || {}) } });
+  if (r.status === 401) { token = null; showLogged(false); throw new Error('פג תוקף ההתחברות (שעה). לחץ "התחברות" שוב.') }
+  if (!r.ok) throw new Error(`שגיאה מ-Gmail (${r.status}): ${(await r.text()).slice(0, 160)}`);
+  return r.json();
+}
+
+// ===== סריקה =====
+const hdr = (m, n) => (m.payload?.headers || []).find(h => h.name.toLowerCase() === n.toLowerCase())?.value || '';
+function parts(p, out = []) { if (p.filename && p.body?.attachmentId) out.push(p); (p.parts || []).forEach(x => parts(x, out)); return out }
+function bodyText(p) {
+  const plain = [], html = [];
+  (function walk(x) {
+    if (x.mimeType === 'text/plain' && x.body?.data) plain.push(dec(x.body.data));
+    else if (x.mimeType === 'text/html' && x.body?.data) html.push(dec(x.body.data));
+    (x.parts || []).forEach(walk);
+  })(p);
+  if (plain.length) return plain.join('\n');
+  return html.length ? new DOMParser().parseFromString(html.join('\n'), 'text/html').body.textContent : '';
+}
+function dec(b64u) { try { const bin = atob(b64u.replace(/-/g, '+').replace(/_/g, '/')); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))) } catch { return '' } }
+function guessAmount(t) {
+  const near = t.match(/(?:סה["״]כ|סך הכל|לתשלום|total)[^\d₪$]{0,25}(?:₪|\$)?\s?([\d,]+(?:\.\d{1,2})?)/i);
+  const m = near || t.match(/₪\s?([\d,]+(?:\.\d{1,2})?)|([\d,]+(?:\.\d{1,2})?)\s?(?:₪|ש["״]ח)/);
+  const v = m && (m[1] || m[2]);
+  return v && +v.replace(/,/g, '') > 0 ? +v.replace(/,/g, '') : null;
+}
+async function pool(list, n, fn) { let i = 0; await Promise.all(Array.from({ length: Math.min(n, list.length) }, async () => { while (i < list.length) await fn(list[i++]) })) }
+
+async function scan() {
+  if (busy || !token) return;
+  busy = true; sync();
+  try {
+    status('מחפש ב-Gmail…');
+    let ids = [], pt = '';
+    do {
+      const r = await api(`/messages?maxResults=100&q=${encodeURIComponent(`${QUERY} newer_than:${$('range').value} -in:spam -in:trash`)}${pt ? '&pageToken=' + pt : ''}`);
+      ids.push(...(r.messages || []).map(m => m.id)); pt = r.nextPageToken || '';
+    } while (pt && ids.length < MAX);
+    ids = ids.slice(0, MAX);
+    const found = []; let done = 0;
+    await pool(ids, 5, async id => {
+      const m = await api(`/messages/${id}?format=full`);
+      const subject = hdr(m, 'Subject'), from = hdr(m, 'From'), body = bodyText(m.payload).replace(/\s+\n/g, '\n').slice(0, 6000);
+      const date = new Date(+m.internalDate);
+      const atts = parts(m.payload).filter(p => /pdf|image\/(jpe?g|png)/i.test(p.mimeType) || /\.(pdf|jpe?g|png)$/i.test(p.filename));
+      if (!atts.length && !KW_RE.test(subject + ' ' + body.slice(0, 3000))) { status(`קורא… ${++done}/${ids.length}`); return }
+      const amount = guessAmount(subject + '\n' + body);
+      const base = { id, threadId: m.threadId, subject, from, date: date.toISOString(), body, amount };
+      if (atts.length) atts.forEach(p => found.push({ ...base, key: `${id}-${p.partId}`, file: { name: p.filename, type: p.mimeType, attId: p.body.attachmentId, size: p.body.size } }));
+      else found.push({ ...base, key: `${id}-body`, file: null });
+      status(`קורא… ${++done}/${ids.length}`);
+    });
+    items = found.filter(x => !hidden.has(x.key)).sort((a, b) => b.date.localeCompare(a.date));
+    status(items.length ? `נמצאו ${items.length} מסמכים.` : 'לא נמצאו חשבוניות בתקופה הזו.');
+  } catch (e) { status(e.message, true) }
+  finally { busy = false; render() }
+}
+
+// ===== קבצים =====
+async function getFile(it) {
+  if (files.has(it.key)) return files.get(it.key);
+  const a = await api(`/messages/${it.id}/attachments/${it.file.attId}`);
+  const b64 = a.data.replace(/-/g, '+').replace(/_/g, '/');
+  const f = { b64, size: Math.floor(b64.length * 3 / 4), type: it.file.type || 'application/octet-stream' };
+  files.set(it.key, f);
+  return f;
+}
+async function download(key) {
+  const it = items.find(x => x.key === key);
+  try {
+    status('מוריד ' + it.file.name + '…');
+    const f = await getFile(it);
+    const bin = atob(f.b64);
+    saveBlob(new Blob([Uint8Array.from(bin, c => c.charCodeAt(0))], { type: f.type }), it.file.name);
+    status('הורד: ' + it.file.name);
+  } catch (e) { status(e.message, true) }
+}
+function saveBlob(blob, name) { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000) }
+
+// ===== תצוגה =====
+const ils = v => v == null ? '' : '₪' + v.toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt = s => new Date(s).toLocaleDateString('he-IL');
+const senderName = f => (f.match(/^"?([^"<]+?)"?\s*</) || [, f])[1].trim();
+function visible() {
+  const m = $('month').value;
+  return items.filter(x => !hidden.has(x.key) && (!m || x.date.startsWith(m)) &&
+    (filter === 'all' || (filter === 'sent') === !!sentMap[x.key]?.length));
+}
+function render() {
+  const months = [...new Set(items.map(x => x.date.slice(0, 7)))].sort().reverse(), cur = $('month').value;
+  const opts = '<option value="">כל החודשים</option>' + months.map(m => `<option value="${m}">${new Date(m + '-15').toLocaleDateString('he-IL', { month: 'long', year: 'numeric' })}</option>`).join('');
+  if ($('month').dataset.o !== opts) { $('month').innerHTML = opts; $('month').dataset.o = opts; $('month').value = months.includes(cur) ? cur : '' }
+  const rows = visible();
+  $('list').innerHTML = token || items.length ? (rows.length ? rows.map(x => `
+    <article class="item${selected.has(x.key) ? ' sel' : ''}">
+      <label class="check"><input type="checkbox" data-sel="${esc(x.key)}" ${selected.has(x.key) ? 'checked' : ''} aria-label="בחירה"></label>
+      <div>
+        <h3><span>${esc(senderName(x.from) || '(ללא שולח)')}</span><span class="amt">${x.amount != null ? '~' + esc(ils(x.amount)) : ''}</span></h3>
+        <div class="meta">${fmt(x.date)} · ${esc(x.subject || '(ללא נושא)')}</div>
+        ${(sentMap[x.key] || []).length ? `<div class="row">${sentMap[x.key].map(s => `<span class="tag">נשלח ל${esc(s.name || s.email)} · ${fmt(s.at)}</span>`).join('')}</div>` : ''}
+        <div class="row">
+          ${x.file ? `<button class="ghost" data-dl="${esc(x.key)}">⬇ ${esc(x.file.name)}</button>` : '<span class="small">חשבונית בגוף המייל</span>'}
+          <a href="https://mail.google.com/mail/?authuser=${encodeURIComponent(me)}#all/${esc(x.threadId)}" target="_blank" rel="noopener">פתיחה ב-Gmail</a>
+          <button class="ghost" data-hide="${esc(x.key)}">הסרה</button>
+        </div>
+      </div>
+    </article>`).join('') : '<p class="empty">אין מסמכים שמתאימים לסינון.</p>') : '';
+  $('people').innerHTML = people.length ? people.map((p, i) => `<div class="person"><div><b>${esc(p.name)}</b><span class="small" dir="ltr">${esc(p.email)}</span></div><button class="ghost" data-del="${i}">מחיקה</button></div>`).join('') : '<p class="empty">עוד אין נמענים.</p>';
+  $('sent').innerHTML = log.length ? log.map(s => `<div class="person"><div><b>${esc(s.subject)}</b><span class="small">אל ${esc(s.to.join(', '))} · ${s.count} מסמכים · ${new Date(s.at).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' })}</span></div></div>`).join('') : '<p class="empty">עוד לא נשלחו חשבוניות.</p>';
+  selbar(); sync();
+}
+function selbar() {
+  for (const k of [...selected]) if (!items.some(x => x.key === k)) selected.delete(k);
+  const rows = visible();
+  $('all').checked = rows.length > 0 && rows.every(x => selected.has(x.key));
+  $('selbar').hidden = !selected.size || $('view-list').hidden;
+  $('selText').textContent = `נבחרו ${selected.size}`;
+}
+function sync() { $('scan').disabled = busy || !token; $('selSend').disabled = busy || !token; $('csv').disabled = !items.length }
+
+// ===== שליחה =====
+const EMAIL_RE = /^[^\s@<>()",;]+@[^\s@<>()",;]+\.[^\s@<>()",;]+$/;
+let pending = null;
+function openSend() {
+  pending = items.filter(x => selected.has(x.key)).sort((a, b) => a.date.localeCompare(b.date));
+  if (!pending.length) return;
+  $('dlgWho').innerHTML = people.length ? people.map((p, i) => `<label><input type="checkbox" value="${i}" ${people.length === 1 ? 'checked' : ''}> <span><b>${esc(p.name)}</b> <span class="small" dir="ltr">${esc(p.email)}</span></span></label>`).join('') : '<p class="small">אין עדיין נמענים שמורים. הוסף כתובת כאן למטה.</p>';
+  $('nName').value = ''; $('nEmail').value = ''; $('nSave').checked = true;
+  const n = pending.length;
+  $('dSubject').value = `חשבוניות (${n === 1 ? 'מסמך אחד' : n + ' מסמכים'})`;
+  $('dBody').value = `שלום,\n\n${n === 1 ? 'מצורף מסמך אחד' : `מצורפים ${n} מסמכים`}:\n` + pending.map((x, i) => `${i + 1}. ${fmt(x.date)} · ${senderName(x.from)} · ${x.subject}${x.file ? ' · ' + x.file.name : ''}`).join('\n') + '\n\nתודה';
+  $('dFiles').innerHTML = pending.map(x => `<li>${esc(x.file?.name || 'אין קובץ: פרטי המייל מופיעים בתוכן')}</li>`).join('');
+  $('dlgSum').textContent = `${n} מסמכים נבחרו. המייל יישלח מ-${me}.`;
+  $('dStatus').textContent = ''; $('dSend').disabled = false;
+  $('dlg').hidden = false; $('dSubject').focus();
+}
+const b64utf8 = s => { const b = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(bin) };
+const word = s => /^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64utf8(s)}?=`;
+const wrap = b => b.replace(/.{1,76}/g, '$&\r\n');
+function mime({ to, subject, body, atts }) {
+  const b = 'rotman_' + Math.random().toString(36).slice(2);
+  let m = `To: ${to.join(', ')}\r\nSubject: ${word(subject)}\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary="${b}"\r\n\r\n`;
+  m += `--${b}\r\nContent-Type: text/plain; charset="UTF-8"\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap(b64utf8(body))}`;
+  for (const a of atts) m += `--${b}\r\nContent-Type: ${a.type}; name="${word(a.name)}"\r\nContent-Disposition: attachment; filename="${word(a.name)}"\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap(a.b64)}`;
+  return m + `--${b}--\r\n`;
+}
+async function doSend() {
+  if (!pending || busy) return;
+  const say = t => $('dStatus').textContent = t;
+  const chosen = [...$('dlgWho').querySelectorAll('input:checked')].map(i => people[+i.value]);
+  const ne = $('nEmail').value.trim();
+  if (ne && !EMAIL_RE.test(ne)) { say('כתובת האימייל של הנמען החדש לא תקינה.'); return }
+  const to = [...new Set([...chosen.map(p => p.email), ...(ne ? [ne] : [])])];
+  if (!to.length) { say('בחר לפחות נמען אחד, או הוסף כתובת חדשה.'); return }
+  busy = true; $('dSend').disabled = true; sync();
+  try {
+    const atts = [], names = new Set(); let size = 0, i = 0;
+    const withFiles = pending.filter(x => x.file);
+    for (const x of withFiles) {
+      say(`מכין קבצים… ${++i}/${withFiles.length}`);
+      const f = await getFile(x);
+      let fn = x.file.name, k = 2; while (names.has(fn)) fn = x.file.name.replace(/(\.[^.]+)?$/, ` (${k++})$1`); names.add(fn);
+      size += f.size; atts.push({ name: fn, type: f.type, b64: f.b64 });
+    }
+    if (size > MAX_MAIL) { say('הקבצים גדולים מדי למייל אחד (מעל 24MB). בחר פחות חשבוניות.'); return }
+    say('שולח…');
+    const subject = $('dSubject').value.trim() || 'חשבוניות';
+    await api(UPLOAD, { method: 'POST', headers: { 'Content-Type': 'message/rfc822' }, body: mime({ to, subject, body: $('dBody').value, atts }) });
+    const nn = $('nName').value.trim(), at = new Date().toISOString();
+    const named = to.map(e => ({ email: e, name: people.find(p => p.email === e)?.name || (e === ne ? nn : ''), at }));
+    for (const x of pending) sentMap[x.key] = [...(sentMap[x.key] || []), ...named];
+    if (ne && $('nSave').checked && !people.some(p => p.email === ne)) people.push({ name: nn || ne, email: ne });
+    log.unshift({ to, subject, count: pending.length, at });
+    store.set('sent', sentMap); store.set('people', people); store.set('log', log.slice(0, 200));
+    selected.clear(); $('dlg').hidden = true; pending = null;
+    status(`נשלח ל-${to.join(', ')} ✓`);
+  } catch (e) { say(e.message) }
+  finally { busy = false; render(); if (!$('dlg').hidden) $('dSend').disabled = false }
+}
+
+function exportCsv() {
+  const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [['תאריך', 'שולח', 'נושא', 'סכום משוער', 'קובץ', 'נשלח ל'], ...visible().map(x => [fmt(x.date), senderName(x.from), x.subject, x.amount ?? '', x.file?.name || '', (sentMap[x.key] || []).map(s => s.email).join(' ')])];
+  saveBlob(new Blob(['\uFEFF' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), 'חשבוניות.csv');
+}
+
+// ===== אירועים =====
+function tab(t) { for (const n of ['list', 'people', 'sent']) { $('tab-' + n).setAttribute('aria-selected', n === t); $('view-' + n).hidden = n !== t } selbar() }
+['list', 'people', 'sent'].forEach(n => $('tab-' + n).onclick = () => tab(n));
+$('saveCid').onclick = () => { const v = $('cid').value.trim(); if (!/\.apps\.googleusercontent\.com$/.test(v)) { status('ה-Client ID לא נראה תקין.', true); return } store.set('cid', v); initAuth() };
+$('connect').onclick = () => tokenClient?.requestAccessToken({ prompt: token ? '' : 'consent' });
+$('logout').onclick = () => { if (token) google.accounts.oauth2.revoke(token, () => {}); token = null; items = []; selected.clear(); files.clear(); showLogged(false); render(); status('התנתקת.') };
+$('scan').onclick = scan;
+$('csv').onclick = exportCsv;
+$('month').onchange = render;
+$('filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; $('filters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render() });
+$('all').onchange = () => { visible().forEach(x => $('all').checked ? selected.add(x.key) : selected.delete(x.key)); $('list').querySelectorAll('[data-sel]').forEach(b => { b.checked = selected.has(b.dataset.sel); b.closest('.item').classList.toggle('sel', b.checked) }); selbar() };
+$('list').addEventListener('change', e => { const k = e.target.dataset?.sel; if (k == null) return; e.target.checked ? selected.add(k) : selected.delete(k); e.target.closest('.item').classList.toggle('sel', e.target.checked); selbar() });
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.dl) download(b.dataset.dl);
+  else if (b.dataset.hide) { hidden.add(b.dataset.hide); store.set('hidden', [...hidden]); selected.delete(b.dataset.hide); render() }
+});
+$('selClear').onclick = () => { selected.clear(); render() };
+$('selSend').onclick = openSend;
+$('dCancel').onclick = () => { $('dlg').hidden = true; pending = null };
+$('dSend').onclick = doSend;
+$('pForm').addEventListener('submit', e => { e.preventDefault(); const em = $('pEmail').value.trim(); if (!EMAIL_RE.test(em)) return; if (!people.some(p => p.email === em)) people.push({ name: $('pName').value.trim() || em, email: em }); store.set('people', people); $('pForm').reset(); render() });
+$('people').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { people.splice(+b.dataset.del, 1); store.set('people', people); render() } });
+
+render();
+initAuth();
+}
+</script>
+</body>
+</html>

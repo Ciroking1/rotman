@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['snirsabag00@gmail.com', 'app73546@gmail.com'];
+    }
+
+    // כל משתמש קורא וכותב רק את הנתונים שלו. המנהל קורא את של כולם.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if signedIn() && request.auth.uid == uid;
+
+      match /{sub=**} {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+        allow write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    // שאילתות של המנהל על כל החשבוניות וכל השליחות
+    match /{path=**}/invoices/{id} { allow read: if isAdmin(); }
+    match /{path=**}/sent/{id} { allow read: if isAdmin(); }
+  }
+}

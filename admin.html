@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>רוטמן – ניהול</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="module" src="backend.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f12);--ink:light-dark(#0b0b0b,#f1f1f1);--mute:light-dark(#5b5b5b,#a3a8ae);--line:light-dark(#e6e6e6,#262a30);--field:light-dark(#b8f5d0,#0f3a26);--acc:light-dark(#087443,#7ef0b4);--warn:light-dark(#a14600,#ffb27a);--card:light-dark(#f6f6f6,#15181d)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px}
+button{background:var(--ink);color:var(--bg);border:0;padding:0 18px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input,select{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--acc)}
+header{background:var(--ink);color:var(--bg);padding:18px 0}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header b{font-size:22px}
+header .small{color:inherit;opacity:.7}
+header button{margin-inline-start:auto;background:var(--field);color:#0b0b0b}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:22px 0 6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:18px 0}
+.stat{background:var(--field);border-radius:14px;padding:14px 16px;color:#0b0b0b}
+:root[data-theme=dark] .stat,.stat{color:var(--ink)}
+.stat b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+nav{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
+nav button{background:transparent;color:var(--ink);border:1px solid var(--line);flex:none}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bar input{flex:1 1 220px;width:auto}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+th{background:var(--card);font-weight:600;position:sticky;top:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--card)}
+td.num{font-variant-numeric:tabular-nums}
+.warn{color:var(--warn);font-weight:600}
+.detail{background:var(--card);border-radius:14px;padding:16px;margin:16px 0}
+.detail h2{margin:0 0 4px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px 16px;margin:10px 0 14px}
+.kv span{display:block;font-size:12px;color:var(--mute)}
+#status{min-height:24px;font-weight:600}
+#status.err{color:var(--warn)}
+.card{background:var(--card);border-radius:14px;padding:20px;margin:24px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>רוטמן · ניהול</b><span class="small" id="who"></span><button id="out" hidden>התנתקות</button></div></header>
+<main class="wrap">
+  <section class="card" id="login">
+    <h1 style="margin-top:0">כניסת מנהל</h1>
+    <p>הכניסה מותרת רק לכתובות המנהל שהוגדרו. הכניסה כאן לא מבקשת הרשאות ל-Gmail.</p>
+    <button id="in" disabled>כניסה עם Google</button>
+    <p id="lstatus" class="warn"></p>
+  </section>
+
+  <section id="dash" hidden>
+    <h1>כל המשתמשים והחשבוניות</h1>
+    <p class="small" id="updated"></p>
+    <div class="stats">
+      <div class="stat"><b id="sUsers">0</b>משתמשים רשומים</div>
+      <div class="stat"><b id="sInv">0</b>מסמכים שנמצאו</div>
+      <div class="stat"><b id="sSum">₪0</b>סה״כ סכומים שנקראו</div>
+      <div class="stat"><b id="sSent">0</b>מיילים שנשלחו</div>
+      <div class="stat"><b id="sFlag">0</b>חסר מספר הקצאה</div>
+    </div>
+    <nav role="tablist">
+      <button role="tab" id="t-users" aria-selected="true">משתמשים</button>
+      <button role="tab" id="t-inv" aria-selected="false">כל החשבוניות</button>
+      <button role="tab" id="t-sent" aria-selected="false">שליחות</button>
+    </nav>
+    <div class="bar">
+      <input id="q" type="search" placeholder="חיפוש לפי שם, אימייל, ספק או מספר מסמך">
+      <button class="ghost" id="refresh">רענון</button>
+      <button class="ghost" id="csv">ייצוא לאקסל</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="detail"></div>
+    <div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <p class="small" style="margin:20px 0 40px">הנתונים כאן הם מה שהמשתמשים אישרו לשתף בהרשמה: פרטים אישיים ופרטי חשבוניות. תוכן המיילים והקבצים לא נשמרים.</p>
+  </section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ils = v => v == null || v === '' ? '' : '₪' + (+v).toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const day = v => v ? new Date(typeof v === 'number' ? v : (String(v).length === 10 ? v + 'T12:00:00' : v)).toLocaleDateString('he-IL') : '';
+const when = v => v ? new Date(v).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }) : '';
+const sender = f => (String(f || '').match(/^"?([^"<]+?)"?\s*</) || [, f])[1]?.trim() || '';
+const status = (t, err) => { $('status').textContent = t; $('status').className = err ? 'err' : '' };
+
+let B = null, users = [], inv = [], sent = [], tab = 'users', pick = null;
+const byUid = () => Object.fromEntries(users.map(u => [u.id, u]));
+
+async function load() {
+  status('טוען…');
+  try {
+    [users, inv, sent] = await Promise.all([B.listUsers(), B.listAllInvoices(), B.listAllSent()]);
+    inv = inv.filter(x => !x.hidden);
+    status('');
+    $('updated').textContent = 'עודכן: ' + when(Date.now());
+    render();
+  } catch (e) { status(e?.code === 'permission-denied' ? 'אין הרשאה לקרוא את הנתונים. ודא שכללי Firestore עודכנו עם כתובות המנהל.' : 'הטעינה נכשלה: ' + (e?.message || e), true) }
+}
+
+const COLS = {
+  users: [['שם', u => u.name], ['אימייל', u => u.email], ['טלפון', u => u.phone], ['סוג עסק', u => u.businessType], ['רואה חשבון', u => [u.accountantName, u.accountantEmail].filter(Boolean).join(' · ')],
+    ['מסמכים', u => inv.filter(x => x.uid === u.id).length, 'num'], ['סה״כ', u => ils(inv.filter(x => x.uid === u.id && x.exact).reduce((t, x) => t + (x.amount || 0), 0)), 'num'],
+    ['נרשם', u => day(u.createdAt)], ['כניסה אחרונה', u => when(u.lastLogin)], ['סריקה אחרונה', u => when(u.lastScanAt)]],
+  inv: [['משתמש', x => byUid()[x.uid]?.name || x.uid], ['תאריך', x => day(x.info?.date || x.date)], ['שולח', x => sender(x.from)], ['סוג', x => x.info?.type], ['מספר', x => x.info?.number],
+    ['סכום', x => x.amount != null ? (x.exact ? '' : '~') + ils(x.amount) : '', 'num'], ['מע״מ', x => ils(x.info?.vat), 'num'], ['ניכוי במקור', x => ils(x.info?.withholding), 'num'],
+    ['מספר הקצאה', x => x.info?.allocation || (x.info?.needsAlloc ? '⚠ חסר' : '')], ['קובץ', x => x.file?.name], ['נשלח ל', x => (x.sentTo || []).map(s => s.email).join(', ')]],
+  sent: [['משתמש', s => byUid()[s.uid]?.name || s.uid], ['מתי', s => when(s.at)], ['אל', s => (s.to || []).join(', ')], ['נושא', s => s.subject], ['מסמכים', s => s.count, 'num']]
+};
+function rowsFor(t) {
+  const q = $('q').value.trim().toLowerCase();
+  let list = t === 'users' ? users : t === 'inv' ? inv : sent;
+  if (pick && t !== 'users') list = list.filter(x => x.uid === pick);
+  if (t === 'inv') list = [...list].sort((a, b) => String(b.info?.date || b.date).localeCompare(String(a.info?.date || a.date)));
+  if (t === 'sent') list = [...list].sort((a, b) => (b.at || 0) - (a.at || 0));
+  if (t === 'users') list = [...list].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  if (!q) return list;
+  return list.filter(r => COLS[t].map(([, f]) => String(f(r) ?? '')).join(' ').toLowerCase().includes(q));
+}
+function render() {
+  const money = inv.filter(x => x.exact && x.amount != null);
+  $('sUsers').textContent = users.length;
+  $('sInv').textContent = inv.length;
+  $('sSum').textContent = '₪' + money.reduce((t, x) => t + x.amount, 0).toLocaleString('he-IL', { maximumFractionDigits: 0 });
+  $('sSent').textContent = sent.length;
+  $('sFlag').textContent = inv.filter(x => x.info?.needsAlloc).length;
+
+  const u = pick && byUid()[pick];
+  $('detail').innerHTML = u ? `<div class="detail">
+      <h2>${esc(u.name || u.email)}</h2>
+      <div class="kv">
+        <div><span>אימייל</span>${esc(u.email)}</div><div><span>טלפון</span>${esc(u.phone || '—')}</div>
+        <div><span>סוג עסק</span>${esc(u.businessType || '—')}</div><div><span>רואה חשבון</span>${esc([u.accountantName, u.accountantEmail].filter(Boolean).join(' · ') || '—')}</div>
+        <div><span>נרשם</span>${esc(when(u.createdAt))}</div><div><span>אישר שמירת נתונים</span>${esc(when(u.consentAt) || '—')}</div>
+      </div>
+      <button class="ghost" id="clearPick">חזרה לכל המשתמשים</button>
+    </div>` : '';
+
+  const cols = COLS[tab], list = rowsFor(tab);
+  $('thead').innerHTML = '<tr>' + cols.map(([h]) => `<th>${esc(h)}</th>`).join('') + '</tr>';
+  $('tbody').innerHTML = list.length ? list.map(r => `<tr data-uid="${esc(tab === 'users' ? r.id : r.uid)}">` + cols.map(([, f, cls]) => { const v = f(r); return `<td class="${cls || ''}${String(v).startsWith('⚠') ? ' warn' : ''}">${esc(v ?? '')}</td>` }).join('') + '</tr>').join('')
+    : `<tr><td colspan="${cols.length}" class="small">אין נתונים${pick ? ' למשתמש הזה' : ''}.</td></tr>`;
+}
+function setTab(t) { tab = t; ['users', 'inv', 'sent'].forEach(n => $('t-' + n).setAttribute('aria-selected', n === t)); render() }
+
+function csv() {
+  const cols = COLS[tab], cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const text = '\uFEFF' + [cols.map(c => cell(c[0])).join(','), ...rowsFor(tab).map(r => cols.map(([, f]) => cell(f(r))).join(','))].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+  a.download = { users: 'משתמשים', inv: 'חשבוניות', sent: 'שליחות' }[tab] + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function boot() {
+  B = window.backend;
+  if (!B.configured) { $('lstatus').textContent = 'האתר עוד לא חובר ל-Firebase.'; return }
+  $('in').disabled = false;
+  B.onUser(u => {
+    const ok = B.isAdmin(u);
+    $('login').hidden = ok; $('dash').hidden = !ok; $('out').hidden = !u;
+    $('who').textContent = u ? u.email : '';
+    if (u && !ok) $('lstatus').textContent = `החשבון ${u.email} אינו מוגדר כמנהל.`;
+    if (ok) load();
+  });
+}
+$('in').onclick = async () => { $('lstatus').textContent = ''; try { await B.signInAdmin() } catch (e) { $('lstatus').textContent = 'הכניסה נכשלה: ' + (e?.code || e?.message || e) } };
+$('out').onclick = () => B.signOut();
+$('refresh').onclick = load;
+$('csv').onclick = csv;
+$('q').oninput = render;
+['users', 'inv', 'sent'].forEach(n => $('t-' + n).onclick = () => setTab(n));
+$('tbody').addEventListener('click', e => { const tr = e.target.closest('tr[data-uid]'); if (!tr || tab !== 'users') return; pick = tr.dataset.uid; setTab('inv'); scrollTo({ top: 0 }) });
+$('detail').addEventListener('click', e => { if (e.target.id === 'clearPick') { pick = null; setTab('users') } });
+if (window.backend) boot(); else addEventListener('backend-ready', boot, { once: true });
+}
+</script>
+</body>
+</html>

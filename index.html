@@ -120,7 +120,7 @@ nav button[aria-selected=true]{background:var(--bg)}
     <button id="csv" class="ghost" style="min-height:38px;font-size:14px">ייצוא לאקסל</button>
   </div>
   <section id="list"></section>
-  <p class="small" style="margin:24px 0 110px">הסכומים הם הערכה מתוך טקסט המייל. הקובץ המצורף הוא המקור, וכדאי לבדוק אותו לפני ששולחים.</p>
+  <p class="small" style="margin:24px 0 110px">הסכומים נקראים מתוך קובצי ה-PDF. סכום עם ~ הוא הערכה מטקסט המייל. כדאי לבדוק לפני ששולחים.</p>
 </section>
 
 <section id="view-people" hidden>
@@ -274,6 +274,8 @@ async function scan() {
     });
     items = found.filter(x => !hidden.has(x.key)).sort((a, b) => b.date.localeCompare(a.date));
     status(items.length ? `נמצאו ${items.length} מסמכים.` : 'לא נמצאו חשבוניות בתקופה הזו.');
+    render();
+    await readAllPdfs();
   } catch (e) { status(e.message, true) }
   finally { busy = false; render() }
 }
@@ -299,6 +301,71 @@ async function download(key) {
 }
 function saveBlob(blob, name) { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000) }
 
+// ===== קריאת חשבונית מתוך טקסט ה-PDF (בלי שרת ובלי AI) =====
+const NUM_RE = /-?\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|-?\d+\.\d{2}/g;
+const toNum = s => +String(s).replace(/,/g, '');
+const lineNums = l => (l.replace(/\d+(?:\.\d+)?\s*%/g, '').match(NUM_RE) || []).map(toNum);
+function pdfLines(items) {
+  const rows = {};
+  for (const it of items) { if (!it.str?.trim()) continue; const y = Math.round(it.transform[5] / 2) * 2; (rows[y] ||= []).push(it) }
+  return Object.keys(rows).sort((a, b) => b - a).map(y => rows[y].sort((a, b) => b.transform[4] - a.transform[4]).map(i => i.str).join(' ').replace(/\s+/g, ' ').trim());
+}
+function parseInvoice(lines) {
+  const text = lines.join('\n');
+  const near = (i) => { for (const j of [i, i - 1, i + 1]) { const n = lines[j] && lineNums(lines[j]); if (n?.length) return n[n.length - 1] } return null };
+  const find = res => { for (const re of res) { const i = lines.findIndex(l => re.test(l)); if (i >= 0) { const v = near(i); if (v != null) return v } } return null };
+  const SAH = 'סה["״”\']?כ|סך הכל';
+  const total = find([/סכום סופי לתשלום/, new RegExp(`(${SAH})\\s*לתשלום`), /לתשלום/, new RegExp(`(${SAH})(?!.*מע)`), /total/i]);
+  const vat = find([new RegExp(`(${SAH})\\s*מע["״”]?מ`), /^מע["״”]?מ/]);
+  const before = find([/לפני מע["״”]?מ|ללא מע["״”]?מ/]);
+  const withholding = find([/סכום הניכוי|ניכוי במקור(?!.*%)/]);
+  const D = '(\\d{1,2})[./](\\d{1,2})[./](\\d{2,4})';
+  const date = ([/תאריך (?:ה)?(?:חשבונית|מסמך|עסקה)/, /תאריך(?! הפקה)/, /תאריך/].map(k => text.match(new RegExp(k.source + '[^\\d\\n]{0,12}' + D))).find(Boolean)
+    || text.match(new RegExp(D)) || []).slice(1);
+  const iso = date.length ? `${date[2].length === 2 ? '20' + date[2] : date[2]}-${date[1].padStart(2, '0')}-${date[0].padStart(2, '0')}` : null;
+  const type = (text.match(/חשבונית מס קבלה|חשבונית מס|חשבונית זיכוי|חשבון עסקה|חשבונית|קבלה|invoice|receipt/i) || [])[0] || null;
+  const number = (text.match(/(?:חשבונית|קבלה|חשבון עסקה)[^\d\n]{0,30}(\d{4,})/) || text.match(/(?:^|\n)\s*(?:מספר|מס['׳]?|No\.?)\s*:?\s*(\d{4,})/) || text.match(/(?:מספר|מס['׳]?)\s*:\s*(\d{4,})/) || [])[1] || null;
+  const allocation = (text.match(/(?:מספר|מס['׳]?)\s*(?:אישור\s*)?הקצאה\s*:?\s*(\d{6,})/) || [])[1] || null;
+  const exempt = /עוסק פטור/.test(text);
+  const needsAlloc = /חשבונית מס/.test(type || '') && !allocation && !exempt &&
+    ((before ?? (total != null ? total / 1.18 : 0)) > 5000);
+  return { total, vat, before, withholding: withholding != null ? Math.abs(withholding) : null, date: iso, type, number, allocation, needsAlloc };
+}
+
+let pdfjs = null;
+function loadPdfJs() {
+  if (pdfjs) return pdfjs;
+  if (window.pdfjsLib) return (pdfjs = Promise.resolve(window.pdfjsLib));
+  pdfjs = new Promise((ok, fail) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; ok(window.pdfjsLib) };
+    sc.onerror = () => { pdfjs = null; fail(new Error('pdf.js לא נטען')) };
+    document.head.appendChild(sc);
+  });
+  return pdfjs;
+}
+async function readPdf(it) {
+  const f = await getFile(it), lib = await loadPdfJs();
+  const bin = atob(f.b64), bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  const doc = await lib.getDocument({ data: bytes }).promise;
+  const lines = [];
+  for (let n = 1; n <= Math.min(doc.numPages, 2); n++) lines.push(...pdfLines((await (await doc.getPage(n)).getTextContent()).items));
+  return lines.length ? parseInvoice(lines) : null;
+}
+async function readAllPdfs() {
+  const todo = items.filter(x => x.file && /pdf/i.test(x.file.type + x.file.name) && !x.info && !x.infoTried).slice(0, 40);
+  if (!todo.length) return;
+  let done = 0;
+  await pool(todo, 2, async it => {
+    it.infoTried = true;
+    try { it.info = await readPdf(it); if (it.info?.total != null) { it.amount = it.info.total; it.exact = true } } catch {}
+    status(`קורא את קובצי ה-PDF… ${++done}/${todo.length}`);
+    if (done % 3 === 0 || done === todo.length) render();
+  });
+  status(`נמצאו ${items.length} מסמכים. הסכומים נקראו מתוך הקבצים.`);
+}
+
 // ===== תצוגה =====
 const ils = v => v == null ? '' : '₪' + v.toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmt = s => new Date(s).toLocaleDateString('he-IL');
@@ -317,8 +384,10 @@ function render() {
     <article class="item${selected.has(x.key) ? ' sel' : ''}">
       <label class="check"><input type="checkbox" data-sel="${esc(x.key)}" ${selected.has(x.key) ? 'checked' : ''} aria-label="בחירה"></label>
       <div>
-        <h3><span>${esc(senderName(x.from) || '(ללא שולח)')}</span><span class="amt">${x.amount != null ? '~' + esc(ils(x.amount)) : ''}</span></h3>
-        <div class="meta">${fmt(x.date)} · ${esc(x.subject || '(ללא נושא)')}</div>
+        <h3><span>${esc(senderName(x.from) || '(ללא שולח)')}</span><span class="amt">${x.amount != null ? (x.exact ? '' : '~') + esc(ils(x.amount)) : ''}</span></h3>
+        <div class="meta">${fmt(x.info?.date || x.date)} · ${esc(x.subject || '(ללא נושא)')}</div>
+        ${x.info ? `<div class="meta">${[x.info.type, x.info.number && 'מס׳ ' + x.info.number, x.info.vat != null && 'מע״מ ' + ils(x.info.vat), x.info.withholding != null && 'ניכוי במקור ' + ils(x.info.withholding), x.info.allocation && 'מספר הקצאה ' + x.info.allocation].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
+        ${x.info?.needsAlloc ? '<p class="warn">⚠ חסר מספר הקצאה. מעל 5,000 ₪ לפני מע״מ אי אפשר לקזז את המע״מ בלעדיו.</p>' : ''}
         ${(sentMap[x.key] || []).length ? `<div class="row">${sentMap[x.key].map(s => `<span class="tag">נשלח ל${esc(s.name || s.email)} · ${fmt(s.at)}</span>`).join('')}</div>` : ''}
         <div class="row">
           ${x.file ? `<button class="ghost" data-dl="${esc(x.key)}">⬇ ${esc(x.file.name)}</button>` : '<span class="small">חשבונית בגוף המייל</span>'}
@@ -350,7 +419,7 @@ function openSend() {
   $('nName').value = ''; $('nEmail').value = ''; $('nSave').checked = true;
   const n = pending.length;
   $('dSubject').value = `חשבוניות (${n === 1 ? 'מסמך אחד' : n + ' מסמכים'})`;
-  $('dBody').value = `שלום,\n\n${n === 1 ? 'מצורף מסמך אחד' : `מצורפים ${n} מסמכים`}:\n` + pending.map((x, i) => `${i + 1}. ${fmt(x.date)} · ${senderName(x.from)} · ${x.subject}${x.file ? ' · ' + x.file.name : ''}`).join('\n') + '\n\nתודה';
+  $('dBody').value = `שלום,\n\n${n === 1 ? 'מצורף מסמך אחד' : `מצורפים ${n} מסמכים`}:\n` + pending.map((x, i) => `${i + 1}. ${fmt(x.info?.date || x.date)} · ${senderName(x.from)}${x.info?.type ? ' · ' + x.info.type : ''}${x.info?.number ? ' מס׳ ' + x.info.number : ''}${x.exact ? ' · ' + ils(x.amount) : ''}${x.file ? ' · ' + x.file.name : ''}`).join('\n') + '\n\nתודה';
   $('dFiles').innerHTML = pending.map(x => `<li>${esc(x.file?.name || 'אין קובץ: פרטי המייל מופיעים בתוכן')}</li>`).join('');
   $('dlgSum').textContent = `${n} מסמכים נבחרו. המייל יישלח מ-${me}.`;
   $('dStatus').textContent = ''; $('dSend').disabled = false;
@@ -402,7 +471,7 @@ async function doSend() {
 
 function exportCsv() {
   const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-  const rows = [['תאריך', 'שולח', 'נושא', 'סכום משוער', 'קובץ', 'נשלח ל'], ...visible().map(x => [fmt(x.date), senderName(x.from), x.subject, x.amount ?? '', x.file?.name || '', (sentMap[x.key] || []).map(s => s.email).join(' ')])];
+  const rows = [['תאריך', 'שולח', 'סוג מסמך', 'מספר מסמך', 'סכום', 'מקור הסכום', 'מע"מ', 'ניכוי במקור', 'מספר הקצאה', 'חסר מספר הקצאה', 'נושא', 'קובץ', 'נשלח ל'], ...visible().map(x => [fmt(x.info?.date || x.date), senderName(x.from), x.info?.type || '', x.info?.number || '', x.amount ?? '', x.amount == null ? '' : x.exact ? 'מתוך הקובץ' : 'הערכה מהמייל', x.info?.vat ?? '', x.info?.withholding ?? '', x.info?.allocation || '', x.info?.needsAlloc ? 'כן' : '', x.subject, x.file?.name || '', (sentMap[x.key] || []).map(s => s.email).join(' ')])];
   saveBlob(new Blob(['\uFEFF' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), 'חשבוניות.csv');
 }
 

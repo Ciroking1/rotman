@@ -2,306 +2,274 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>רוטמן פתרונות טכנולוגיים – חשבוניות</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>רוטמן – החשבוניות שלי</title>
+<meta name="description" content="כל החשבוניות במקום אחד, ושליחה למי שתבחר.">
+<meta name="theme-color" content="#1F3A93">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="רוטמן">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f12);--ink:light-dark(#0b0b0b,#f1f1f1);--mute:light-dark(#5b5b5b,#a3a8ae);--line:light-dark(#e6e6e6,#262a30);--field:light-dark(#b8f5d0,#0f3a26);--acc:light-dark(#087443,#7ef0b4);--warn:light-dark(#a14600,#ffb27a);--card:light-dark(#f6f6f6,#15181d)}
-*{box-sizing:border-box;min-width:0}
+:root{
+  --paper:#F4F6F2; --slip:#FFFFFF; --ink:#1A1D1F; --mute:#5D645F; --rule:#D3D8D1;
+  --carbon:#1F3A93; --carbon-soft:#E3E8F6; --stamp:#C2362B; --income:#2E6B4F;
+  --sans:'IBM Plex Sans Hebrew',system-ui,sans-serif; --num:'Frank Ruhl Libre',Georgia,serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
-button,select,input,textarea{font:inherit;font-size:16px;border-radius:10px}
-button,select,input{min-height:44px}
-button{background:var(--ink);color:var(--bg);border:0;padding:0 18px;font-weight:600;cursor:pointer}
-button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-button:disabled{opacity:.45;cursor:default}
-select,input,textarea{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
-textarea{padding:10px;line-height:1.5}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.small{font-size:14px;color:var(--mute)}
-a{color:var(--acc)}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--carbon);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
 
-header{background:var(--field);padding:20px 0 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;margin-bottom:10px}
-.brand small{display:block;font-size:12px;font-weight:500;opacity:.75;line-height:1}
-h1{font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0 0 8px;font-weight:800}
-header p{margin:0 0 14px;max-width:62ch}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav button{background:transparent;color:var(--ink);border-radius:10px 10px 0 0;padding:0 16px;flex:none}
-nav button[aria-selected=true]{background:var(--bg)}
+/* top */
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.brand img{width:32px;height:32px;border-radius:8px}
+.acct{border:1px solid var(--rule);background:var(--slip);border-radius:999px;padding:6px 14px;font-size:14px}
+.tabs{display:flex;gap:4px;padding-bottom:10px}
+.tabs button{flex:1;border:0;background:none;padding:8px 4px;border-radius:8px;color:var(--mute);font-weight:500}
+.tabs button[aria-selected=true]{background:var(--carbon-soft);color:var(--carbon);font-weight:700}
 
-.card{background:var(--card);border-radius:12px;padding:14px;margin:14px 0}
-.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end;margin:16px 0 8px}
-#status{min-height:26px;margin:8px 0;font-weight:600}
-#status.err{color:var(--warn)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
-.chips button{min-height:38px;font-size:14px;padding:0 14px;flex:none;background:transparent;color:var(--ink);border:1px solid var(--line)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.listhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
-.check{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px;cursor:pointer;margin:0}
-.check input{width:22px;height:22px;min-height:0;accent-color:var(--acc);flex:none}
-.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;border-bottom:1px solid var(--line);padding:14px 0}
-.item.sel{background:linear-gradient(90deg,transparent,var(--card) 30%)}
-.item h3{margin:0;font-size:17px;line-height:1.3;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.amt{font-size:19px;font-weight:800;color:var(--acc);margin-inline-start:auto}
-.meta{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
-.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;border:1px solid var(--line);color:var(--mute)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.row button{min-height:36px;font-size:14px;padding:0 12px}
-.empty{padding:28px 0;color:var(--mute)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
-.person{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}
-.person b{display:block}
+.banner{margin:14px 0 0;padding:12px 14px;border:1px dashed var(--carbon);border-radius:10px;background:var(--slip);font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.banner button{border:0;background:var(--carbon);color:#fff;border-radius:8px;padding:6px 12px;white-space:nowrap}
 
-#selbar{position:fixed;inset-inline:0;bottom:0;background:var(--ink);color:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
-#selbar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#selbar b{flex:1}
-#selbar button{background:var(--field);color:#0b0b0b}
-#selbar button.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
-#dlg{position:fixed;inset:0;background:rgb(0 0 0 / .45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
-#dlg[hidden]{display:none}
-.sheet{background:var(--bg);width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-.sheet h2{margin:0 0 4px}
-.who label{font-weight:400;display:flex;gap:10px;align-items:center;min-height:44px;margin:0;border-bottom:1px solid var(--line)}
-.who input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--acc)}
-.files{font-size:14px;margin:6px 0 0;padding-inline-start:20px}
-.warn{color:var(--warn);font-weight:600;font-size:14px;margin:6px 0 0}
-@media(min-width:700px){#dlg{align-items:center}.sheet{border-radius:16px}}
+/* summary */
+.sum{padding:18px 0 6px}
+.sum .lbl{color:var(--mute);font-size:14px}
+.sum .big{font-family:var(--num);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:-.5px}
+.sum .sub{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-top:4px;flex-wrap:wrap}
+.sum .sub b{font-family:var(--num);color:var(--ink);font-weight:700}
+
+.filters{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chip{border:1px solid var(--rule);background:var(--slip);border-radius:999px;padding:6px 14px;white-space:nowrap;font-size:14px}
+.chip[aria-pressed=true]{border-color:var(--carbon);background:var(--carbon);color:#fff}
+.tools{display:flex;gap:8px;margin-bottom:12px}
+.tools input,.tools select{flex:1;min-width:0;border:1px solid var(--rule);background:var(--slip);border-radius:10px;padding:9px 12px}
+
+/* the slip: receipt paper with a torn bottom edge */
+.list{display:grid;gap:14px;padding-bottom:140px}
+.slip{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--slip);padding:14px 14px 20px;
+  border-top:3px solid var(--carbon);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 8px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 8px repeat-x}
+.slip.income{border-top-color:var(--income)}
+.slip .pick{width:24px;height:24px;accent-color:var(--carbon)}
+.slip .main{min-width:0;border:0;background:none;text-align:right;padding:0}
+.slip .who{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slip .meta{font-size:13px;color:var(--mute)}
+.slip .amt{font-family:var(--num);font-weight:700;font-size:22px;white-space:nowrap}
+.slip .amt small{font-family:var(--sans);font-size:12px;color:var(--mute);font-weight:400;display:block;text-align:left}
+.slip .warn{grid-column:1/-1;font-size:13px;color:var(--stamp);margin-top:-2px}
+.stamp{display:inline-block;margin-top:6px;transform:rotate(-4deg);border:2px solid var(--stamp);color:var(--stamp);border-radius:6px;padding:0 8px;font-weight:700;font-size:13px;opacity:.85;pointer-events:none;background:rgba(255,255,255,.6)}
+
+.empty{background:var(--slip);border-radius:12px;padding:24px 20px;text-align:center;border:1px solid var(--rule)}
+.empty h2{margin:0 0 6px;font-size:20px}
+.empty p{margin:0 auto 14px;color:var(--mute);max-width:42ch}
+.empty ol{text-align:right;color:var(--mute);font-size:14px;margin:12px auto 0;max-width:40ch;padding-inline-start:18px}
+
+/* bottom bar */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--slip);border-top:1px solid var(--rule);padding:12px 16px calc(12px + var(--safe-b))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .info{flex:1;font-size:14px;color:var(--mute)}
+.bar .info b{color:var(--ink);font-family:var(--num);font-size:18px}
+.btn{border:0;background:var(--carbon);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600}
+.btn.ghost{background:var(--carbon-soft);color:var(--carbon)}
+.btn.line{background:none;border:1px solid var(--rule);color:var(--ink)}
+.btn.danger{background:none;border:1px solid var(--stamp);color:var(--stamp)}
+.btn:disabled{opacity:.5}
+
+/* sheets */
+dialog{border:0;padding:0;width:100%;max-width:640px;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--slip);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:rgba(26,29,31,.45)}
+.sheet{padding:18px 18px calc(18px + var(--safe-b));display:grid;gap:12px}
+.sheet h2{margin:0;font-size:20px}
+.sheet .hint{margin:0;color:var(--mute);font-size:14px}
+.field{display:grid;gap:4px;font-size:14px}
+.field input,.field select,.field textarea{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.acts .btn{flex:1}
+.thumb{max-width:100%;max-height:220px;border:1px solid var(--rule);border-radius:8px;display:block;margin:0 auto}
+.people{display:grid;gap:8px}
+.person{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.person input{width:22px;height:22px;accent-color:var(--carbon)}
+.person .n{font-weight:600}
+.person .e{font-size:13px;color:var(--mute);direction:ltr;text-align:right}
+.person .x{margin-inline-start:auto;border:0;background:none;color:var(--stamp);font-size:14px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--carbon)}
+
+.panel{padding:18px 0 140px;display:grid;gap:14px}
+.log{background:var(--slip);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.log .t{font-weight:600}
+.log .m{font-size:13px;color:var(--mute)}
+
+.toast{position:fixed;inset-inline:16px;bottom:calc(92px + var(--safe-b));z-index:20;max-width:560px;margin:0 auto;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;text-align:center}
+.busy{position:fixed;inset:0;z-index:30;background:rgba(244,246,242,.85);display:grid;place-items:center;font-weight:600}
+footer.f{text-align:center;font-size:13px;color:var(--mute);padding:8px 0 24px}
+footer.f a{color:var(--carbon)}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.4}}}
 </style>
 </head>
 <body>
-<header>
+<header class="top">
   <div class="wrap">
-    <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0b0b0b"/><path d="M9 7h12v16l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z" fill="#b8f5d0"/><path d="M12 12h6M12 15.5h6" stroke="#0b0b0b" stroke-width="1.6" stroke-linecap="round"/></svg><span>רוטמן<small>פתרונות טכנולוגיים</small></span></div>
-    <h1>החשבוניות שלך מ-Gmail</h1>
-    <p>מתחברים עם חשבון Google, האפליקציה מוצאת את החשבוניות והקבלות, ואתה בוחר מה לשלוח ולמי. הכול קורה בדפדפן שלך.</p>
-    <nav role="tablist">
-      <button role="tab" id="tab-list" aria-selected="true">חשבוניות</button>
-      <button role="tab" id="tab-people" aria-selected="false">נמענים</button>
-      <button role="tab" id="tab-sent" aria-selected="false">נשלחו</button>
+    <div class="row">
+      <div class="brand"><img src="icons/icon-192.png" alt="">רוטמן</div>
+      <button class="acct" id="acctBtn">התחברות</button>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="inv">חשבוניות</button>
+      <button role="tab" aria-selected="false" data-tab="ppl">נמענים</button>
+      <button role="tab" aria-selected="false" data-tab="log">נשלחו</button>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-<section id="setup" class="card" hidden>
-  <label for="cid">Client ID של Google (רק לבעל האתר, פעם אחת)</label>
-  <input id="cid" dir="ltr" placeholder="1234567890-xxxx.apps.googleusercontent.com">
-  <div class="row"><button id="saveCid">שמירה</button></div>
-</section>
+  <div class="banner" id="installBanner" hidden>
+    <span id="installText">הוסף את רוטמן למסך הבית כדי לפתוח אותו כמו אפליקציה.</span>
+    <button id="installBtn" hidden>הוספה</button>
+  </div>
 
-<section id="view-list">
-  <div class="card" id="login">
-    <div class="row" style="margin:0">
-      <button id="connect" disabled>התחברות עם Google</button>
-      <button id="logout" class="ghost" hidden>התנתקות</button>
+  <section id="tab-inv">
+    <div class="sum">
+      <div class="lbl" id="sumLbl">סה״כ בתצוגה</div>
+      <div class="big" id="sumBig">₪0</div>
+      <div class="sub"><span>הוצאות <b id="sumExp">₪0</b></span><span>הכנסות <b id="sumInc">₪0</b></span><span><b id="sumCount">0</b> מסמכים</span></div>
     </div>
-    <p class="small" id="who" style="margin:8px 0 0">האפליקציה מבקשת הרשאה לקרוא מיילים ולשלוח מייל בשמך. היא שולחת רק כשאתה לוחץ "שליחה".</p>
-  </div>
-  <div class="bar" id="controls" hidden>
-    <div><label for="range">סריקה לאחור</label>
-      <select id="range"><option value="1m">חודש</option><option value="3m" selected>3 חודשים</option><option value="6m">חצי שנה</option><option value="1y">שנה</option></select></div>
-    <div><label for="month">חודש</label><select id="month"><option value="">כל החודשים</option></select></div>
-    <div><button id="scan" style="width:100%">סריקת Gmail</button></div>
-  </div>
-  <p id="status" role="status" aria-live="polite"></p>
-  <div class="chips" id="filters" hidden>
-    <button data-f="all" aria-pressed="true">הכל</button>
-    <button data-f="unsent" aria-pressed="false">לא נשלחו</button>
-    <button data-f="sent" aria-pressed="false">נשלחו</button>
-  </div>
-  <div class="listhead" id="listhead" hidden>
-    <label class="check"><input type="checkbox" id="all"> סימון כל המוצגים</label>
-    <button id="csv" class="ghost" style="min-height:38px;font-size:14px">ייצוא לאקסל</button>
-  </div>
-  <section id="list"></section>
-  <p class="small" style="margin:24px 0 110px">הסכומים נקראים מתוך קובצי ה-PDF. סכום עם ~ הוא הערכה מטקסט המייל. כדאי לבדוק לפני ששולחים.</p>
-</section>
-
-<section id="view-people" hidden>
-  <h2>נמענים</h2>
-  <p class="small">האנשים שאפשר לשלוח אליהם חשבוניות. הרשימה נשמרת בדפדפן הזה.</p>
-  <form class="card" id="pForm">
-    <div class="grid2">
-      <div><label for="pName">שם</label><input id="pName" required placeholder="למשל: רו״ח כהן"></div>
-      <div><label for="pEmail">אימייל</label><input id="pEmail" type="email" dir="ltr" required placeholder="name@example.com"></div>
+    <div class="filters" role="group" aria-label="סינון">
+      <button class="chip" data-f="all" aria-pressed="true">הכל</button>
+      <button class="chip" data-f="unsent" aria-pressed="false">עוד לא נשלחו</button>
+      <button class="chip" data-f="expense" aria-pressed="false">הוצאות</button>
+      <button class="chip" data-f="income" aria-pressed="false">הכנסות</button>
+      <button class="chip" data-f="alloc" aria-pressed="false">חסר מספר הקצאה</button>
     </div>
-    <div class="row"><button type="submit">הוספה</button></div>
-  </form>
-  <div id="people"></div>
-</section>
+    <div class="tools">
+      <input id="q" type="search" placeholder="חיפוש לפי שם או מספר">
+      <select id="month" aria-label="חודש"><option value="">כל החודשים</option></select>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
 
-<section id="view-sent" hidden>
-  <h2>נשלחו</h2>
-  <div id="sent"></div>
-</section>
+  <section id="tab-ppl" class="panel" hidden>
+    <div>
+      <h2 style="margin:0 0 4px;font-size:20px">למי שולחים</h2>
+      <p class="hint" style="margin:0;color:var(--mute)">רואה החשבון, שותף או הנהלת החשבונות. אפשר לבחור כמה בכל שליחה.</p>
+    </div>
+    <div class="people" id="pplList"></div>
+    <button class="btn ghost" id="addPerson">הוספת נמען</button>
+  </section>
+
+  <section id="tab-log" class="panel" hidden>
+    <div id="logList"></div>
+  </section>
+
+  <footer class="f">הקבצים נשמרים רק בטלפון שלך. <a href="privacy.html">פרטיות</a></footer>
 </main>
 
-<div id="selbar" hidden><div class="wrap"><b id="selText"></b><button class="ghost" id="selClear">ביטול</button><button id="selSend">שליחה…</button></div></div>
-
-<div id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
-  <div class="sheet">
-    <h2 id="dlgTitle">שליחת חשבוניות</h2>
-    <p class="small" id="dlgSum"></p>
-    <label>למי לשלוח</label>
-    <div class="who" id="dlgWho"></div>
-    <div class="grid2" style="margin-top:8px">
-      <div><label for="nName">נמען חדש: שם</label><input id="nName" placeholder="לא חובה"></div>
-      <div><label for="nEmail">אימייל</label><input id="nEmail" type="email" dir="ltr" placeholder="name@example.com"></div>
-    </div>
-    <label class="check"><input type="checkbox" id="nSave" checked> לשמור את הנמען החדש ברשימה</label>
-    <div style="margin-top:8px"><label for="dSubject">נושא</label><input id="dSubject"></div>
-    <div style="margin-top:8px"><label for="dBody">תוכן המייל</label><textarea id="dBody" rows="8"></textarea></div>
-    <p style="margin:10px 0 0;font-weight:600">קבצים שיצורפו</p>
-    <ul class="files" id="dFiles"></ul>
-    <p id="dStatus" class="warn" role="status"></p>
-    <div class="row" style="margin-top:12px"><button id="dSend">שליחה מה-Gmail שלי</button><button id="dCancel" class="ghost">ביטול</button></div>
+<div class="bar">
+  <div class="in">
+    <div class="info" id="barInfo">אפשר גם לשתף לכאן קובץ ממייל או מוואטסאפ</div>
+    <button class="btn ghost" id="clearSel" hidden>ביטול</button>
+    <button class="btn" id="mainAct">הוספת חשבוניות</button>
   </div>
 </div>
+<input type="file" id="file" accept="application/pdf,image/*,.pdf" multiple hidden>
+
+<!-- edit -->
+<dialog id="dlgEdit"><form class="sheet" method="dialog" id="editForm">
+  <h2>פרטי המסמך</h2>
+  <img class="thumb" id="editThumb" alt="">
+  <label class="field">שם העסק<input name="vendor" required></label>
+  <div class="two">
+    <label class="field">סוג<select name="direction"><option value="expense">הוצאה</option><option value="income">הכנסה</option></select></label>
+    <label class="field">סוג מסמך<input name="type"></label>
+  </div>
+  <div class="two">
+    <label class="field">סכום כולל<input name="total" inputmode="decimal"></label>
+    <label class="field">מע״מ<input name="vat" inputmode="decimal"></label>
+  </div>
+  <div class="two">
+    <label class="field">תאריך<input name="date" type="date"></label>
+    <label class="field">מספר מסמך<input name="number" inputmode="numeric"></label>
+  </div>
+  <label class="field">מספר הקצאה<input name="allocation" inputmode="numeric"></label>
+  <div class="acts">
+    <button class="btn" value="save">שמירה</button>
+    <button class="btn line" value="open" formnovalidate>פתיחת הקובץ</button>
+    <button class="btn danger" value="delete" formnovalidate>מחיקה</button>
+  </div>
+</form></dialog>
+
+<!-- send -->
+<dialog id="dlgSend"><form class="sheet" method="dialog" id="sendForm">
+  <h2 id="sendTitle">שליחת חשבוניות</h2>
+  <p class="hint">בחר למי לשלוח. בשלב הבא ייפתח חלון השיתוף של הטלפון, ושם בוחרים מייל, וואטסאפ או כל אפליקציה אחרת.</p>
+  <div class="people" id="sendPeople"></div>
+  <button type="button" class="btn line" id="sendAddPerson">הוספת נמען</button>
+  <label class="field">הודעה<textarea name="msg" rows="3"></textarea></label>
+  <label class="check"><input type="checkbox" name="csv" checked>לצרף טבלת סיכום (נפתחת באקסל)</label>
+  <div class="acts">
+    <button class="btn" value="share">המשך לשליחה</button>
+    <button class="btn line" value="cancel" formnovalidate>ביטול</button>
+  </div>
+</form></dialog>
+
+<!-- person -->
+<dialog id="dlgPerson"><form class="sheet" method="dialog" id="personForm">
+  <h2>נמען חדש</h2>
+  <label class="field">שם<input name="name" required placeholder="למשל: רואה החשבון"></label>
+  <label class="field">מייל<input name="email" type="email" dir="ltr" placeholder="name@example.com"></label>
+  <label class="field">וואטסאפ (לא חובה)<input name="phone" type="tel" dir="ltr" placeholder="05X-XXXXXXX"></label>
+  <div class="acts"><button class="btn" value="save">שמירה</button><button class="btn line" value="cancel" formnovalidate>ביטול</button></div>
+</form></dialog>
+
+<!-- account -->
+<dialog id="dlgAcct"><div class="sheet" id="acctBody"></div></dialog>
+
+<div class="toast" id="toast" hidden role="status"></div>
+<div class="busy" id="busy" hidden>קורא את הקבצים…</div>
 
 <script>
-{
-// ===== הגדרה: הדבק כאן את ה-Client ID מ-Google Cloud =====
-const CLIENT_ID = '426548400399-8cosjek0rc2ac8ip08sqmqpiql1usnq3.apps.googleusercontent.com';
-const SCOPES = 'https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send';
-const API = 'https://gmail.googleapis.com/gmail/v1/users/me';
-const UPLOAD = 'https://gmail.googleapis.com/upload/gmail/v1/users/me/messages/send?uploadType=media';
-const QUERY = '{חשבונית קבלה "חשבונית מס" "חשבונית מס קבלה" "חשבון עסקה" invoice receipt}';
-const KW_RE = /חשבונית|קבלה|חשבון עסקה|invoice|receipt/i;
-const MAX = 80, MAX_MAIL = 24 * 1024 * 1024;
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const status = (t, err) => { $('status').textContent = t; $('status').className = err ? 'err' : '' };
-const store = {
-  get(k, d) { try { const v = localStorage.getItem('rotman_' + k); return v == null ? d : JSON.parse(v) } catch { return d } },
-  set(k, v) { try { localStorage.setItem('rotman_' + k, JSON.stringify(v)) } catch {} }
+'use strict';
+/* ========== חיבור לשרת החשבונות (לא חובה – האפליקציה עובדת גם בלי) ========== */
+const CLOUD = {
+  url: 'https://mfnhftrfvmkqpvaepagi.supabase.co',
+  key: 'sb_publishable_2eKoWriHgmLThyUpYvE67A_5a1aEOIp', // מפתח ציבורי; ההגנה על הנתונים היא בשרת
 };
 
-let token = null, tokenClient = null, me = '', busy = false, filter = 'all';
-let items = [];                                 // {key, id, threadId, subject, from, date, body, amount, file:{name,type,attId}}
-const selected = new Set();
-const files = new Map();                        // key -> {b64, size, type}
-let people = store.get('people', []);           // [{name,email}]
-let sentMap = store.get('sent', {});            // key -> [{email,name,at}]
-let log = store.get('log', []);                 // [{to,subject,count,at}]
-let hidden = new Set(store.get('hidden', []));
-
-// ===== התחברות =====
-const clientId = () => CLIENT_ID || store.get('cid', '');
-function initAuth() {
-  const id = clientId();
-  $('setup').hidden = !!id;
-  if (!id) { status('בעל האתר צריך להגדיר Client ID של Google.', true); return }
-  if (!window.google?.accounts?.oauth2) { setTimeout(initAuth, 200); return }
-  tokenClient = google.accounts.oauth2.initTokenClient({
-    client_id: id, scope: SCOPES,
-    callback: async r => {
-      if (r.error) { status('ההתחברות לא הושלמה: ' + r.error, true); return }
-      if (!google.accounts.oauth2.hasGrantedAnyScope(r, 'https://www.googleapis.com/auth/gmail.readonly')) { status('צריך לסמן את ההרשאה לקריאת מיילים. נסה שוב.', true); return }
-      token = r.access_token;
-      try { me = (await api('/profile')).emailAddress } catch {}
-      showLogged(true);
-      if (!items.length) scan();
-    },
-    error_callback: e => status('חלון ההתחברות נסגר או נחסם (' + (e?.type || 'שגיאה') + ').', true)
+/* ========== אחסון בטלפון (IndexedDB) ========== */
+const DB = (() => {
+  let p;
+  const open = () => p ||= new Promise((res, rej) => {
+    const r = indexedDB.open('rotman', 1);
+    r.onupgradeneeded = () => { for (const s of ['invoices', 'files', 'contacts', 'sends']) r.result.createObjectStore(s, { keyPath: 'id' }) };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
-  $('connect').disabled = false;
-  status('');
-}
-function showLogged(on) {
-  $('logout').hidden = !on; $('controls').hidden = !on; $('filters').hidden = !on; $('listhead').hidden = !on;
-  $('connect').textContent = on ? 'התחברות מחדש' : 'התחברות עם Google';
-  $('who').textContent = on ? `מחובר: ${me}` : 'האפליקציה מבקשת הרשאה לקרוא מיילים ולשלוח מייל בשמך. היא שולחת רק כשאתה לוחץ "שליחה".';
-}
-async function api(path, opts = {}) {
-  const r = await fetch(path.startsWith('http') ? path : API + path, { ...opts, headers: { Authorization: 'Bearer ' + token, ...(opts.headers || {}) } });
-  if (r.status === 401) { token = null; showLogged(false); throw new Error('פג תוקף ההתחברות (שעה). לחץ "התחברות" שוב.') }
-  if (!r.ok) throw new Error(`שגיאה מ-Gmail (${r.status}): ${(await r.text()).slice(0, 160)}`);
-  return r.json();
-}
+  const tx = async (store, mode, fn) => { const db = await open(); return new Promise((res, rej) => {
+    const t = db.transaction(store, mode), s = t.objectStore(store), out = fn(s);
+    t.oncomplete = () => res(out && 'result' in out ? out.result : undefined); t.onerror = () => rej(t.error);
+  }) };
+  return {
+    all: (s) => tx(s, 'readonly', (st) => st.getAll()),
+    get: (s, id) => tx(s, 'readonly', (st) => st.get(id)),
+    put: (s, v) => tx(s, 'readwrite', (st) => st.put(v)),
+    del: (s, id) => tx(s, 'readwrite', (st) => st.delete(id)),
+  };
+})();
 
-// ===== סריקה =====
-const hdr = (m, n) => (m.payload?.headers || []).find(h => h.name.toLowerCase() === n.toLowerCase())?.value || '';
-function parts(p, out = []) { if (p.filename && p.body?.attachmentId) out.push(p); (p.parts || []).forEach(x => parts(x, out)); return out }
-function bodyText(p) {
-  const plain = [], html = [];
-  (function walk(x) {
-    if (x.mimeType === 'text/plain' && x.body?.data) plain.push(dec(x.body.data));
-    else if (x.mimeType === 'text/html' && x.body?.data) html.push(dec(x.body.data));
-    (x.parts || []).forEach(walk);
-  })(p);
-  if (plain.length) return plain.join('\n');
-  return html.length ? new DOMParser().parseFromString(html.join('\n'), 'text/html').body.textContent : '';
-}
-function dec(b64u) { try { const bin = atob(b64u.replace(/-/g, '+').replace(/_/g, '/')); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))) } catch { return '' } }
-function guessAmount(t) {
-  const near = t.match(/(?:סה["״]כ|סך הכל|לתשלום|total)[^\d₪$]{0,25}(?:₪|\$)?\s?([\d,]+(?:\.\d{1,2})?)/i);
-  const m = near || t.match(/₪\s?([\d,]+(?:\.\d{1,2})?)|([\d,]+(?:\.\d{1,2})?)\s?(?:₪|ש["״]ח)/);
-  const v = m && (m[1] || m[2]);
-  return v && +v.replace(/,/g, '') > 0 ? +v.replace(/,/g, '') : null;
-}
-async function pool(list, n, fn) { let i = 0; await Promise.all(Array.from({ length: Math.min(n, list.length) }, async () => { while (i < list.length) await fn(list[i++]) })) }
-
-async function scan() {
-  if (busy || !token) return;
-  busy = true; sync();
-  try {
-    status('מחפש ב-Gmail…');
-    let ids = [], pt = '';
-    do {
-      const r = await api(`/messages?maxResults=100&q=${encodeURIComponent(`${QUERY} newer_than:${$('range').value} -in:spam -in:trash`)}${pt ? '&pageToken=' + pt : ''}`);
-      ids.push(...(r.messages || []).map(m => m.id)); pt = r.nextPageToken || '';
-    } while (pt && ids.length < MAX);
-    ids = ids.slice(0, MAX);
-    const found = []; let done = 0;
-    await pool(ids, 5, async id => {
-      const m = await api(`/messages/${id}?format=full`);
-      const subject = hdr(m, 'Subject'), from = hdr(m, 'From'), body = bodyText(m.payload).replace(/\s+\n/g, '\n').slice(0, 6000);
-      const date = new Date(+m.internalDate);
-      const atts = parts(m.payload).filter(p => /pdf|image\/(jpe?g|png)/i.test(p.mimeType) || /\.(pdf|jpe?g|png)$/i.test(p.filename));
-      if (!atts.length && !KW_RE.test(subject + ' ' + body.slice(0, 3000))) { status(`קורא… ${++done}/${ids.length}`); return }
-      const amount = guessAmount(subject + '\n' + body);
-      const base = { id, threadId: m.threadId, subject, from, date: date.toISOString(), body, amount };
-      if (atts.length) atts.forEach(p => found.push({ ...base, key: `${id}-${p.partId}`, file: { name: p.filename, type: p.mimeType, attId: p.body.attachmentId, size: p.body.size } }));
-      else found.push({ ...base, key: `${id}-body`, file: null });
-      status(`קורא… ${++done}/${ids.length}`);
-    });
-    items = found.filter(x => !hidden.has(x.key)).sort((a, b) => b.date.localeCompare(a.date));
-    status(items.length ? `נמצאו ${items.length} מסמכים.` : 'לא נמצאו חשבוניות בתקופה הזו.');
-    render();
-    await readAllPdfs();
-  } catch (e) { status(e.message, true) }
-  finally { busy = false; render() }
-}
-
-// ===== קבצים =====
-async function getFile(it) {
-  if (files.has(it.key)) return files.get(it.key);
-  const a = await api(`/messages/${it.id}/attachments/${it.file.attId}`);
-  const b64 = a.data.replace(/-/g, '+').replace(/_/g, '/');
-  const f = { b64, size: Math.floor(b64.length * 3 / 4), type: it.file.type || 'application/octet-stream' };
-  files.set(it.key, f);
-  return f;
-}
-async function download(key) {
-  const it = items.find(x => x.key === key);
-  try {
-    status('מוריד ' + it.file.name + '…');
-    const f = await getFile(it);
-    const bin = atob(f.b64);
-    saveBlob(new Blob([Uint8Array.from(bin, c => c.charCodeAt(0))], { type: f.type }), it.file.name);
-    status('הורד: ' + it.file.name);
-  } catch (e) { status(e.message, true) }
-}
-function saveBlob(blob, name) { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000) }
-
-// ===== קריאת חשבונית מתוך טקסט ה-PDF (בלי שרת ובלי AI) =====
+/* ========== קריאת חשבונית מתוך טקסט ה-PDF ========== */
 const NUM_RE = /-?\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|-?\d+\.\d{2}/g;
 const toNum = s => +String(s).replace(/,/g, '');
 const lineNums = l => (l.replace(/\d+(?:\.\d+)?\s*%/g, '').match(NUM_RE) || []).map(toNum);
@@ -331,177 +299,389 @@ function parseInvoice(lines) {
     ((before ?? (total != null ? total / 1.18 : 0)) > 5000);
   return { total, vat, before, withholding: withholding != null ? Math.abs(withholding) : null, date: iso, type, number, allocation, needsAlloc };
 }
+// שם העסק: קודם שורה עם שם חברה, אחר כך השורה שאחרי "פרטי המשלם/עבור/לכבוד", אחר כך השורה הראשונה שאינה כותרת
+function guessVendor(lines, fallback) {
+  const top = lines.slice(0, 25);
+  const co = top.find(l => /בע["״”']?מ|\bltd\b|inc\.?$/i.test(l) && l.length < 60 && !/:/.test(l));
+  if (co) return co.trim().slice(0, 50);
+  const k = top.findIndex(l => /^(פרטי המשלם|פרטי הלקוח|עבור|לכבוד)\s*:?\s*$/.test(l));
+  if (k >= 0 && top[k + 1]) return top[k + 1].trim().slice(0, 50);
+  const skip = /^(חשבונית|קבלה|מקור|העתק|עמוד|תאריך|מספר|לכבוד|עבור|פרטי|ישראל$|\d|[\W_]+$)|:/;
+  const l = top.find(x => x.length > 2 && x.length < 60 && !skip.test(x));
+  return (l || fallback).trim().slice(0, 50);
+}
+// הכנסה או הוצאה: לומדים מהבחירה שלך לכל עסק
+const dirMemo = { get: (v) => { try { return JSON.parse(localStorage.getItem('rotman.dir') || '{}')[v] } catch (_) { return null } },
+  set: (v, d) => { try { const m = JSON.parse(localStorage.getItem('rotman.dir') || '{}'); m[v] = d; localStorage.setItem('rotman.dir', JSON.stringify(m)) } catch (_) {} } };
 
 let pdfjs = null;
 function loadPdfJs() {
-  if (pdfjs) return pdfjs;
-  if (window.pdfjsLib) return (pdfjs = Promise.resolve(window.pdfjsLib));
-  pdfjs = new Promise((ok, fail) => {
-    const sc = document.createElement('script');
-    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-    sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; ok(window.pdfjsLib) };
-    sc.onerror = () => { pdfjs = null; fail(new Error('pdf.js לא נטען')) };
-    document.head.appendChild(sc);
+  if (pdfjs) return Promise.resolve(pdfjs);
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = () => { pdfjs = window.pdfjsLib; pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(pdfjs) };
+    s.onerror = () => rej(new Error('pdf'));
+    document.head.appendChild(s);
   });
-  return pdfjs;
 }
-async function readPdf(it) {
-  const f = await getFile(it), lib = await loadPdfJs();
-  const bin = atob(f.b64), bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-  const doc = await lib.getDocument({ data: bytes }).promise;
+async function readPdf(blob) {
+  const lib = await loadPdfJs();
+  const doc = await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise;
   const lines = [];
-  for (let n = 1; n <= Math.min(doc.numPages, 2); n++) lines.push(...pdfLines((await (await doc.getPage(n)).getTextContent()).items));
-  return lines.length ? parseInvoice(lines) : null;
+  for (let n = 1; n <= Math.min(doc.numPages, 3); n++) lines.push(...pdfLines((await (await doc.getPage(n)).getTextContent()).items));
+  const page = await doc.getPage(1), vp0 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: 360 / vp0.width });
+  const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+  await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+  return { lines, thumb: c.toDataURL('image/jpeg', .7) };
 }
-async function readAllPdfs() {
-  const todo = items.filter(x => x.file && /pdf/i.test(x.file.type + x.file.name) && !x.info && !x.infoTried).slice(0, 40);
-  if (!todo.length) return;
-  let done = 0;
-  await pool(todo, 2, async it => {
-    it.infoTried = true;
-    try { it.info = await readPdf(it); if (it.info?.total != null) { it.amount = it.info.total; it.exact = true } } catch {}
-    status(`קורא את קובצי ה-PDF… ${++done}/${todo.length}`);
-    if (done % 3 === 0 || done === todo.length) render();
-  });
-  status(`נמצאו ${items.length} מסמכים. הסכומים נקראו מתוך הקבצים.`);
+async function imageThumb(blob) {
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url });
+    const k = 360 / img.width, c = document.createElement('canvas'); c.width = 360; c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .7);
+  } finally { URL.revokeObjectURL(url) }
 }
 
-// ===== תצוגה =====
-const ils = v => v == null ? '' : '₪' + v.toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const fmt = s => new Date(s).toLocaleDateString('he-IL');
-const senderName = f => (f.match(/^"?([^"<]+?)"?\s*</) || [, f])[1].trim();
+/* ========== מצב ========== */
+const S = { invoices: [], contacts: [], sends: [], filter: 'all', q: '', month: '', sel: new Set(), tab: 'inv', user: null };
+const $ = (id) => document.getElementById(id);
+const ils = (n) => n == null || isNaN(n) ? '—' : '₪' + (+n).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
+const fmtDate = (iso) => iso ? iso.split('-').reverse().join('.') : 'בלי תאריך';
+let toastT;
+function toast(msg, ms = 3200) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, ms) }
+
+async function load() {
+  [S.invoices, S.contacts, S.sends] = await Promise.all([DB.all('invoices'), DB.all('contacts'), DB.all('sends')]);
+  S.invoices.sort((a, b) => (b.date || b.addedAt).localeCompare(a.date || a.addedAt));
+  S.contacts.sort((a, b) => a.name.localeCompare(b.name, 'he'));
+  S.sends.sort((a, b) => b.at.localeCompare(a.at));
+  render();
+}
+
+/* ========== הוספת קבצים ========== */
+async function addFiles(files) {
+  files = [...files].filter(f => f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '') || f.type.startsWith('image/')));
+  if (!files.length) { toast('אפשר להוסיף רק קובצי PDF או תמונות.'); return }
+  $('busy').hidden = false;
+  let added = 0, unread = 0;
+  try {
+    for (const f of files) {
+      const id = uid(), isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '');
+      const name = (f.name || 'מסמך').replace(/\.[a-z0-9]+$/i, '');
+      let fields = {}, thumb = null, vendor = name;
+      try {
+        if (isPdf) { const r = await readPdf(f); thumb = r.thumb; if (r.lines.length) { fields = parseInvoice(r.lines); vendor = guessVendor(r.lines, name) } else unread++ }
+        else { thumb = await imageThumb(f); unread++ }
+      } catch (_) { unread++ }
+      await DB.put('files', { id, blob: f, name: f.name || name + (isPdf ? '.pdf' : '.jpg'), type: f.type || (isPdf ? 'application/pdf' : 'image/jpeg') });
+      await DB.put('invoices', { id, vendor, direction: dirMemo.get(vendor) || 'expense', ...fields, thumb, fileName: f.name || name, addedAt: new Date().toISOString(), sentTo: [] });
+      added++;
+    }
+  } finally { $('busy').hidden = true }
+  await load();
+  toast(added === 1 ? 'החשבונית נוספה.' : `נוספו ${added} מסמכים.` + (unread ? ` ב-${unread} מהם לא הצלחתי לקרוא סכום, אפשר להשלים ידנית.` : ''), 4500);
+  cloudSync();
+}
+async function takeShared() {
+  if (!('caches' in window)) return;
+  const box = await caches.open('share-inbox'), keys = await box.keys(), files = [];
+  for (const k of keys) {
+    const r = await box.match(k), b = await r.blob();
+    files.push(new File([b], decodeURIComponent(r.headers.get('X-File-Name') || 'file'), { type: b.type }));
+    await box.delete(k);
+  }
+  if (files.length) await addFiles(files);
+  if (/[?&]shared=/.test(location.search)) history.replaceState(null, '', location.pathname);
+}
+
+/* ========== תצוגה ========== */
 function visible() {
-  const m = $('month').value;
-  return items.filter(x => !hidden.has(x.key) && (!m || x.date.startsWith(m)) &&
-    (filter === 'all' || (filter === 'sent') === !!sentMap[x.key]?.length));
+  const q = S.q.trim().toLowerCase();
+  return S.invoices.filter(i =>
+    (S.filter === 'all' || (S.filter === 'unsent' && !i.sentTo?.length) || (S.filter === i.direction) || (S.filter === 'alloc' && i.needsAlloc)) &&
+    (!S.month || (i.date || '').startsWith(S.month)) &&
+    (!q || [i.vendor, i.number, i.type, i.fileName].join(' ').toLowerCase().includes(q)));
 }
 function render() {
-  const months = [...new Set(items.map(x => x.date.slice(0, 7)))].sort().reverse(), cur = $('month').value;
-  const opts = '<option value="">כל החודשים</option>' + months.map(m => `<option value="${m}">${new Date(m + '-15').toLocaleDateString('he-IL', { month: 'long', year: 'numeric' })}</option>`).join('');
-  if ($('month').dataset.o !== opts) { $('month').innerHTML = opts; $('month').dataset.o = opts; $('month').value = months.includes(cur) ? cur : '' }
-  const rows = visible();
-  $('list').innerHTML = token || items.length ? (rows.length ? rows.map(x => `
-    <article class="item${selected.has(x.key) ? ' sel' : ''}">
-      <label class="check"><input type="checkbox" data-sel="${esc(x.key)}" ${selected.has(x.key) ? 'checked' : ''} aria-label="בחירה"></label>
-      <div>
-        <h3><span>${esc(senderName(x.from) || '(ללא שולח)')}</span><span class="amt">${x.amount != null ? (x.exact ? '' : '~') + esc(ils(x.amount)) : ''}</span></h3>
-        <div class="meta">${fmt(x.info?.date || x.date)} · ${esc(x.subject || '(ללא נושא)')}</div>
-        ${x.info ? `<div class="meta">${[x.info.type, x.info.number && 'מס׳ ' + x.info.number, x.info.vat != null && 'מע״מ ' + ils(x.info.vat), x.info.withholding != null && 'ניכוי במקור ' + ils(x.info.withholding), x.info.allocation && 'מספר הקצאה ' + x.info.allocation].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
-        ${x.info?.needsAlloc ? '<p class="warn">⚠ חסר מספר הקצאה. מעל 5,000 ₪ לפני מע״מ אי אפשר לקזז את המע״מ בלעדיו.</p>' : ''}
-        ${(sentMap[x.key] || []).length ? `<div class="row">${sentMap[x.key].map(s => `<span class="tag">נשלח ל${esc(s.name || s.email)} · ${fmt(s.at)}</span>`).join('')}</div>` : ''}
-        <div class="row">
-          ${x.file ? `<button class="ghost" data-dl="${esc(x.key)}">⬇ ${esc(x.file.name)}</button>` : '<span class="small">חשבונית בגוף המייל</span>'}
-          <a href="https://mail.google.com/mail/?authuser=${encodeURIComponent(me)}#all/${esc(x.threadId)}" target="_blank" rel="noopener">פתיחה ב-Gmail</a>
-          <button class="ghost" data-hide="${esc(x.key)}">הסרה</button>
-        </div>
-      </div>
-    </article>`).join('') : '<p class="empty">אין מסמכים שמתאימים לסינון.</p>') : '';
-  $('people').innerHTML = people.length ? people.map((p, i) => `<div class="person"><div><b>${esc(p.name)}</b><span class="small" dir="ltr">${esc(p.email)}</span></div><button class="ghost" data-del="${i}">מחיקה</button></div>`).join('') : '<p class="empty">עוד אין נמענים.</p>';
-  $('sent').innerHTML = log.length ? log.map(s => `<div class="person"><div><b>${esc(s.subject)}</b><span class="small">אל ${esc(s.to.join(', '))} · ${s.count} מסמכים · ${new Date(s.at).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' })}</span></div></div>`).join('') : '<p class="empty">עוד לא נשלחו חשבוניות.</p>';
-  selbar(); sync();
+  // months
+  const months = [...new Set(S.invoices.map(i => (i.date || '').slice(0, 7)).filter(Boolean))].sort().reverse();
+  const m = $('month'), cur = S.month;
+  m.innerHTML = '<option value="">כל החודשים</option>' + months.map(x => { const [y, mm] = x.split('-'); return `<option value="${x}">${new Date(+y, +mm - 1).toLocaleDateString('he-IL', { month: 'long', year: 'numeric' })}</option>` }).join('');
+  m.value = months.includes(cur) ? cur : '';
+  S.month = m.value;
+
+  const v = visible();
+  const sum = (d) => v.filter(i => i.direction === d).reduce((a, i) => a + (+i.total || 0), 0);
+  const exp = sum('expense'), inc = sum('income');
+  $('sumBig').textContent = ils(exp + inc); $('sumExp').textContent = ils(exp); $('sumInc').textContent = ils(inc); $('sumCount').textContent = v.length;
+
+  const list = $('list');
+  if (!S.invoices.length) {
+    const android = /android/i.test(navigator.userAgent);
+    list.innerHTML = `<div class="empty"><h2>עוד אין כאן חשבוניות</h2>
+      <p>מוסיפים קובץ PDF או צילום של חשבונית, ורוטמן קורא ממנו את הסכום, התאריך והמספר.</p>
+      <button class="btn" onclick="document.getElementById('file').click()">הוספת חשבוניות</button>
+      <ol><li>${android ? 'במייל או בוואטסאפ: לוחצים על הקובץ, "שתף", ובוחרים "רוטמן".' : 'שומרים את הקובץ מהמייל ל"קבצים", ואז מוסיפים אותו מכאן.'}</li>
+      <li>מסמנים את החשבוניות ולוחצים "שליחה".</li><li>בוחרים נמען, ושולחים במייל או בוואטסאפ.</li></ol></div>`;
+  } else if (!v.length) {
+    list.innerHTML = `<div class="empty"><h2>אין מסמכים בסינון הזה</h2><p>אפשר לבחור "הכל" או חודש אחר.</p></div>`;
+  } else {
+    list.innerHTML = v.map(i => `<article class="slip ${i.direction === 'income' ? 'income' : ''}">
+      <input type="checkbox" class="pick" data-id="${i.id}" ${S.sel.has(i.id) ? 'checked' : ''} aria-label="בחירת ${esc(i.vendor)}">
+      <button class="main" data-open="${i.id}">
+        <div class="who">${esc(i.vendor)}</div>
+        <div class="meta">${esc(i.type || 'מסמך')}${i.number ? ' ' + esc(i.number) : ''} · ${fmtDate(i.date)}</div>
+        ${i.sentTo?.length ? `<span class="stamp">נשלח ל${esc(i.sentTo[0])}${i.sentTo.length > 1 ? ' ועוד' : ''}</span>` : ''}
+      </button>
+      <div class="amt">${ils(i.total)}<small>${i.direction === 'income' ? 'הכנסה' : 'הוצאה'}</small></div>
+      ${i.needsAlloc ? '<div class="warn">חשבונית מעל 5,000 ₪ בלי מספר הקצאה. כדאי לבקש מהספק.</div>' : ''}
+    </article>`).join('');
+  }
+  renderPeople(); renderLog(); selbar();
+  $('acctBtn').textContent = S.user ? 'החשבון שלי' : 'התחברות';
 }
 function selbar() {
-  for (const k of [...selected]) if (!items.some(x => x.key === k)) selected.delete(k);
-  const rows = visible();
-  $('all').checked = rows.length > 0 && rows.every(x => selected.has(x.key));
-  $('selbar').hidden = !selected.size || $('view-list').hidden;
-  $('selText').textContent = `נבחרו ${selected.size}`;
+  const n = S.sel.size;
+  const tot = [...S.sel].reduce((a, id) => a + (+(S.invoices.find(i => i.id === id)?.total) || 0), 0);
+  $('barInfo').innerHTML = n ? `נבחרו ${n} · <b>${ils(tot)}</b>` : (S.tab === 'inv' ? 'אפשר גם לשתף לכאן קובץ ממייל או מוואטסאפ' : '');
+  $('mainAct').textContent = n ? 'שליחה' : 'הוספת חשבוניות';
+  $('clearSel').hidden = !n;
 }
-function sync() { $('scan').disabled = busy || !token; $('selSend').disabled = busy || !token; $('csv').disabled = !items.length }
-
-// ===== שליחה =====
-const EMAIL_RE = /^[^\s@<>()",;]+@[^\s@<>()",;]+\.[^\s@<>()",;]+$/;
-let pending = null;
-function openSend() {
-  pending = items.filter(x => selected.has(x.key)).sort((a, b) => a.date.localeCompare(b.date));
-  if (!pending.length) return;
-  $('dlgWho').innerHTML = people.length ? people.map((p, i) => `<label><input type="checkbox" value="${i}" ${people.length === 1 ? 'checked' : ''}> <span><b>${esc(p.name)}</b> <span class="small" dir="ltr">${esc(p.email)}</span></span></label>`).join('') : '<p class="small">אין עדיין נמענים שמורים. הוסף כתובת כאן למטה.</p>';
-  $('nName').value = ''; $('nEmail').value = ''; $('nSave').checked = true;
-  const n = pending.length;
-  $('dSubject').value = `חשבוניות (${n === 1 ? 'מסמך אחד' : n + ' מסמכים'})`;
-  $('dBody').value = `שלום,\n\n${n === 1 ? 'מצורף מסמך אחד' : `מצורפים ${n} מסמכים`}:\n` + pending.map((x, i) => `${i + 1}. ${fmt(x.info?.date || x.date)} · ${senderName(x.from)}${x.info?.type ? ' · ' + x.info.type : ''}${x.info?.number ? ' מס׳ ' + x.info.number : ''}${x.exact ? ' · ' + ils(x.amount) : ''}${x.file ? ' · ' + x.file.name : ''}`).join('\n') + '\n\nתודה';
-  $('dFiles').innerHTML = pending.map(x => `<li>${esc(x.file?.name || 'אין קובץ: פרטי המייל מופיעים בתוכן')}</li>`).join('');
-  $('dlgSum').textContent = `${n} מסמכים נבחרו. המייל יישלח מ-${me}.`;
-  $('dStatus').textContent = ''; $('dSend').disabled = false;
-  $('dlg').hidden = false; $('dSubject').focus();
+function renderPeople() {
+  $('pplList').innerHTML = S.contacts.length ? S.contacts.map(c => `<div class="person"><div><div class="n">${esc(c.name)}</div><div class="e">${esc(c.email || c.phone || '')}</div></div>
+    <button class="x" data-delp="${c.id}">הסרה</button></div>`).join('') : '<p class="hint" style="color:var(--mute);margin:0">עוד לא הוספת נמענים.</p>';
 }
-const b64utf8 = s => { const b = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(bin) };
-const word = s => /^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64utf8(s)}?=`;
-const wrap = b => b.replace(/.{1,76}/g, '$&\r\n');
-function mime({ to, subject, body, atts }) {
-  const b = 'rotman_' + Math.random().toString(36).slice(2);
-  let m = `To: ${to.join(', ')}\r\nSubject: ${word(subject)}\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary="${b}"\r\n\r\n`;
-  m += `--${b}\r\nContent-Type: text/plain; charset="UTF-8"\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap(b64utf8(body))}`;
-  for (const a of atts) m += `--${b}\r\nContent-Type: ${a.type}; name="${word(a.name)}"\r\nContent-Disposition: attachment; filename="${word(a.name)}"\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap(a.b64)}`;
-  return m + `--${b}--\r\n`;
-}
-async function doSend() {
-  if (!pending || busy) return;
-  const say = t => $('dStatus').textContent = t;
-  const chosen = [...$('dlgWho').querySelectorAll('input:checked')].map(i => people[+i.value]);
-  const ne = $('nEmail').value.trim();
-  if (ne && !EMAIL_RE.test(ne)) { say('כתובת האימייל של הנמען החדש לא תקינה.'); return }
-  const to = [...new Set([...chosen.map(p => p.email), ...(ne ? [ne] : [])])];
-  if (!to.length) { say('בחר לפחות נמען אחד, או הוסף כתובת חדשה.'); return }
-  busy = true; $('dSend').disabled = true; sync();
-  try {
-    const atts = [], names = new Set(); let size = 0, i = 0;
-    const withFiles = pending.filter(x => x.file);
-    for (const x of withFiles) {
-      say(`מכין קבצים… ${++i}/${withFiles.length}`);
-      const f = await getFile(x);
-      let fn = x.file.name, k = 2; while (names.has(fn)) fn = x.file.name.replace(/(\.[^.]+)?$/, ` (${k++})$1`); names.add(fn);
-      size += f.size; atts.push({ name: fn, type: f.type, b64: f.b64 });
-    }
-    if (size > MAX_MAIL) { say('הקבצים גדולים מדי למייל אחד (מעל 24MB). בחר פחות חשבוניות.'); return }
-    say('שולח…');
-    const subject = $('dSubject').value.trim() || 'חשבוניות';
-    await api(UPLOAD, { method: 'POST', headers: { 'Content-Type': 'message/rfc822' }, body: mime({ to, subject, body: $('dBody').value, atts }) });
-    const nn = $('nName').value.trim(), at = new Date().toISOString();
-    const named = to.map(e => ({ email: e, name: people.find(p => p.email === e)?.name || (e === ne ? nn : ''), at }));
-    for (const x of pending) sentMap[x.key] = [...(sentMap[x.key] || []), ...named];
-    if (ne && $('nSave').checked && !people.some(p => p.email === ne)) people.push({ name: nn || ne, email: ne });
-    log.unshift({ to, subject, count: pending.length, at });
-    store.set('sent', sentMap); store.set('people', people); store.set('log', log.slice(0, 200));
-    selected.clear(); $('dlg').hidden = true; pending = null;
-    status(`נשלח ל-${to.join(', ')} ✓`);
-  } catch (e) { say(e.message) }
-  finally { busy = false; render(); if (!$('dlg').hidden) $('dSend').disabled = false }
+function renderLog() {
+  $('logList').innerHTML = S.sends.length ? S.sends.map(s => `<div class="log" style="margin-bottom:10px"><div class="t">${esc(s.to.join(', ') || 'שיתוף')}</div>
+    <div class="m">${new Date(s.at).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' })} · ${s.count} מסמכים · ${ils(s.total)}</div></div>`).join('')
+    : '<div class="empty"><h2>עוד לא שלחת כלום</h2><p>כל שליחה תירשם כאן, עם התאריך והסכום.</p></div>';
 }
 
-function exportCsv() {
-  const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-  const rows = [['תאריך', 'שולח', 'סוג מסמך', 'מספר מסמך', 'סכום', 'מקור הסכום', 'מע"מ', 'ניכוי במקור', 'מספר הקצאה', 'חסר מספר הקצאה', 'נושא', 'קובץ', 'נשלח ל'], ...visible().map(x => [fmt(x.info?.date || x.date), senderName(x.from), x.info?.type || '', x.info?.number || '', x.amount ?? '', x.amount == null ? '' : x.exact ? 'מתוך הקובץ' : 'הערכה מהמייל', x.info?.vat ?? '', x.info?.withholding ?? '', x.info?.allocation || '', x.info?.needsAlloc ? 'כן' : '', x.subject, x.file?.name || '', (sentMap[x.key] || []).map(s => s.email).join(' ')])];
-  saveBlob(new Blob(['\uFEFF' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), 'חשבוניות.csv');
+/* ========== עריכה ========== */
+let editing = null;
+async function openEdit(id) {
+  const i = S.invoices.find(x => x.id === id); if (!i) return;
+  editing = i; const f = $('editForm');
+  for (const k of ['vendor', 'direction', 'type', 'total', 'vat', 'date', 'number', 'allocation']) f.elements[k].value = i[k] ?? '';
+  $('editThumb').src = i.thumb || ''; $('editThumb').hidden = !i.thumb;
+  $('dlgEdit').showModal();
 }
-
-// ===== אירועים =====
-function tab(t) { for (const n of ['list', 'people', 'sent']) { $('tab-' + n).setAttribute('aria-selected', n === t); $('view-' + n).hidden = n !== t } selbar() }
-['list', 'people', 'sent'].forEach(n => $('tab-' + n).onclick = () => tab(n));
-$('saveCid').onclick = () => { const v = $('cid').value.trim(); if (!/\.apps\.googleusercontent\.com$/.test(v)) { status('ה-Client ID לא נראה תקין.', true); return } store.set('cid', v); initAuth() };
-$('connect').onclick = () => tokenClient?.requestAccessToken({ prompt: token ? '' : 'consent' });
-$('logout').onclick = () => { if (token) google.accounts.oauth2.revoke(token, () => {}); token = null; items = []; selected.clear(); files.clear(); showLogged(false); render(); status('התנתקת.') };
-$('scan').onclick = scan;
-$('csv').onclick = exportCsv;
-$('month').onchange = render;
-$('filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; $('filters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render() });
-$('all').onchange = () => { visible().forEach(x => $('all').checked ? selected.add(x.key) : selected.delete(x.key)); $('list').querySelectorAll('[data-sel]').forEach(b => { b.checked = selected.has(b.dataset.sel); b.closest('.item').classList.toggle('sel', b.checked) }); selbar() };
-$('list').addEventListener('change', e => { const k = e.target.dataset?.sel; if (k == null) return; e.target.checked ? selected.add(k) : selected.delete(k); e.target.closest('.item').classList.toggle('sel', e.target.checked); selbar() });
-$('list').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.dl) download(b.dataset.dl);
-  else if (b.dataset.hide) { hidden.add(b.dataset.hide); store.set('hidden', [...hidden]); selected.delete(b.dataset.hide); render() }
+$('dlgEdit').addEventListener('close', async () => {
+  const act = $('dlgEdit').returnValue, i = editing; if (!i) return;
+  if (act === 'save') {
+    const f = $('editForm').elements, n = (v) => v === '' ? null : +String(v).replace(/[,₪\s]/g, '');
+    Object.assign(i, { vendor: f.vendor.value.trim() || i.vendor, direction: f.direction.value, type: f.type.value.trim() || null,
+      total: n(f.total.value), vat: n(f.vat.value), date: f.date.value || null, number: f.number.value.trim() || null, allocation: f.allocation.value.trim() || null });
+    dirMemo.set(i.vendor, i.direction);
+    i.needsAlloc = /חשבונית מס/.test(i.type || '') && !i.allocation && ((i.total || 0) / 1.18 > 5000);
+    await DB.put('invoices', i); toast('נשמר.'); await load(); cloudSync();
+  } else if (act === 'open') {
+    const file = await DB.get('files', i.id);
+    if (file) { const u = URL.createObjectURL(file.blob); window.open(u, '_blank'); setTimeout(() => URL.revokeObjectURL(u), 60000) }
+  } else if (act === 'delete') {
+    if (!confirm('למחוק את המסמך מהטלפון?')) return;
+    await DB.del('invoices', i.id); await DB.del('files', i.id); S.sel.delete(i.id); toast('נמחק.'); await load(); cloudDelete(i.id);
+  }
+  editing = null;
 });
-$('selClear').onclick = () => { selected.clear(); render() };
-$('selSend').onclick = openSend;
-$('dCancel').onclick = () => { $('dlg').hidden = true; pending = null };
-$('dSend').onclick = doSend;
-$('pForm').addEventListener('submit', e => { e.preventDefault(); const em = $('pEmail').value.trim(); if (!EMAIL_RE.test(em)) return; if (!people.some(p => p.email === em)) people.push({ name: $('pName').value.trim() || em, email: em }); store.set('people', people); $('pForm').reset(); render() });
-$('people').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { people.splice(+b.dataset.del, 1); store.set('people', people); render() } });
 
-render();
-initAuth();
+/* ========== נמענים ========== */
+let personAfter = null;
+function openPerson(after) { personAfter = after || null; $('personForm').reset(); $('dlgPerson').showModal() }
+$('dlgPerson').addEventListener('close', async () => {
+  if ($('dlgPerson').returnValue !== 'save') return;
+  const f = $('personForm').elements;
+  const c = { id: uid(), name: f.name.value.trim(), email: f.email.value.trim().toLowerCase(), phone: f.phone.value.replace(/[^\d+]/g, '') };
+  if (!c.name) return;
+  await DB.put('contacts', c); await load(); toast('הנמען נשמר.');
+  if (personAfter) personAfter(c);
+});
+
+/* ========== שליחה ========== */
+function openSend() {
+  const n = S.sel.size; if (!n) return;
+  $('sendTitle').textContent = n === 1 ? 'שליחת חשבונית' : `שליחת ${n} חשבוניות`;
+  drawSendPeople();
+  const f = $('sendForm').elements;
+  f.msg.value = `שלום,\nמצורפות ${n === 1 ? 'החשבונית' : n + ' חשבוניות'}.\nתודה`;
+  $('dlgSend').showModal();
 }
+function drawSendPeople(checkId) {
+  $('sendPeople').innerHTML = S.contacts.length ? S.contacts.map(c => `<label class="person"><input type="checkbox" name="to" value="${c.id}" ${checkId === c.id || S.contacts.length === 1 ? 'checked' : ''}>
+    <div><div class="n">${esc(c.name)}</div><div class="e">${esc(c.email || c.phone || '')}</div></div></label>`).join('')
+    : '<p class="hint">עוד אין נמענים. אפשר להוסיף, או להמשיך ולבחור בחלון השיתוף.</p>';
+}
+$('sendAddPerson').onclick = () => { $('dlgSend').close('cancel'); openPerson((c) => { openSend(); drawSendPeople(c.id) }) };
+function csvFor(items) {
+  const rows = [['שם העסק', 'סוג', 'מספר', 'תאריך', 'סכום כולל', 'מע"מ', 'מספר הקצאה', 'הכנסה/הוצאה']]
+    .concat(items.map(i => [i.vendor, i.type, i.number, fmtDate(i.date), i.total, i.vat, i.allocation, i.direction === 'income' ? 'הכנסה' : 'הוצאה']));
+  const s = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  return new File(['\ufeff' + s], 'סיכום-חשבוניות.csv', { type: 'text/csv' });
+}
+$('dlgSend').addEventListener('close', async () => {
+  if ($('dlgSend').returnValue !== 'share') return;
+  const f = $('sendForm').elements;
+  const toIds = [...$('sendForm').querySelectorAll('input[name=to]:checked')].map(x => x.value);
+  const to = S.contacts.filter(c => toIds.includes(c.id));
+  const items = S.invoices.filter(i => S.sel.has(i.id));
+  const files = [];
+  for (const i of items) { const fl = await DB.get('files', i.id); if (fl) files.push(new File([fl.blob], fl.name, { type: fl.type })) }
+  if (f.csv.checked) files.push(csvFor(items));
+  const emails = to.map(c => c.email).filter(Boolean);
+  const subject = `חשבוניות – ${new Date().toLocaleDateString('he-IL', { month: 'long', year: 'numeric' })}`;
+  const text = f.msg.value;
+  let done = false;
+  if (navigator.canShare && navigator.canShare({ files })) {
+    if (emails.length) { try { await navigator.clipboard.writeText(emails.join(', ')); toast('כתובת המייל הועתקה. במייל שייפתח, הדבק אותה בשדה "אל".', 5000) } catch (_) {} }
+    try { await navigator.share({ files, title: subject, text }); done = true }
+    catch (e) { if (e.name !== 'AbortError') toast('השיתוף לא הצליח. נסה שוב.'); }
+  } else {
+    // מחשב או דפדפן בלי שיתוף קבצים: מורידים את הקבצים ופותחים מייל מוכן
+    for (const fl of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(fl); a.download = fl.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000) }
+    location.href = `mailto:${encodeURIComponent(emails.join(','))}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text + '\n\n(הקבצים ירדו למחשב, צרף אותם למייל)')}`;
+    done = true;
+  }
+  if (!done) return;
+  const at = new Date().toISOString(), names = to.map(c => c.name);
+  for (const i of items) { i.sentTo = [...new Set([...(i.sentTo || []), ...(names.length ? names : ['שיתוף'])])]; i.sentAt = at; await DB.put('invoices', i) }
+  await DB.put('sends', { id: uid(), at, to: names, count: items.length, total: items.reduce((a, i) => a + (+i.total || 0), 0) });
+  S.sel.clear(); await load(); toast('נשלח. החשבוניות סומנו "נשלח".');
+});
+
+/* ========== אירועים ========== */
+$('list').addEventListener('change', (e) => { const id = e.target.dataset?.id; if (!id) return; e.target.checked ? S.sel.add(id) : S.sel.delete(id); selbar() });
+$('list').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openEdit(b.dataset.open) });
+$('pplList').addEventListener('click', async (e) => { const id = e.target.dataset?.delp; if (!id) return; if (!confirm('להסיר את הנמען?')) return; await DB.del('contacts', id); load() });
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => { S.filter = c.dataset.f; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c)); render() });
+$('q').oninput = (e) => { S.q = e.target.value; render() };
+$('month').onchange = (e) => { S.month = e.target.value; render() };
+$('mainAct').onclick = () => S.sel.size ? openSend() : (S.tab === 'ppl' ? openPerson() : $('file').click());
+$('clearSel').onclick = () => { S.sel.clear(); render() };
+$('file').onchange = (e) => { addFiles(e.target.files); e.target.value = '' };
+$('addPerson').onclick = () => openPerson();
+document.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => {
+  S.tab = t.dataset.tab;
+  document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === t));
+  for (const k of ['inv', 'ppl', 'log']) $('tab-' + k).hidden = k !== S.tab;
+  $('mainAct').hidden = S.tab === 'log' && !S.sel.size;
+  if (S.tab === 'ppl' && !S.sel.size) $('mainAct').textContent = 'הוספת נמען'; else selbar();
+});
+document.addEventListener('dragover', (e) => e.preventDefault());
+document.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files) });
+
+/* ========== הוספה למסך הבית ========== */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+let deferred = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; if (!standalone) { $('installBanner').hidden = false; $('installBtn').hidden = false } });
+$('installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('installBanner').hidden = true };
+if (!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) {
+  $('installText').textContent = 'להוספה למסך הבית: בספארי לוחצים על כפתור השיתוף, ואז "הוספה למסך הבית".';
+  $('installBanner').hidden = false;
+}
+
+/* ========== חשבון משתמש (התחברות עם Google) ========== */
+let sb = null;
+async function cloud() {
+  if (sb) return sb;
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  sb = createClient(CLOUD.url, CLOUD.key, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
+  sb.auth.onAuthStateChange((_e, session) => { S.user = session?.user || null; $('acctBtn').textContent = S.user ? 'החשבון שלי' : 'התחברות' });
+  return sb;
+}
+async function signIn() {
+  const c = await cloud();
+  const { error } = await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+  if (error) acctMsg(/not enabled|provider/i.test(error.message) ? 'ההתחברות עם Google עוד לא הופעלה. בינתיים אפשר להשתמש באפליקציה בלי חשבון, והכל נשמר בטלפון.' : 'ההתחברות נכשלה: ' + error.message);
+}
+function acctMsg(m) { const p = document.createElement('p'); p.className = 'hint'; p.style.color = 'var(--stamp)'; p.textContent = m; $('acctBody').appendChild(p) }
+async function openAcct() {
+  const body = $('acctBody');
+  if (!S.user) {
+    body.innerHTML = `<h2>התחברות</h2>
+      <p class="hint">החשבון שומר את רשימת החשבוניות שלך גם בענן, כדי שלא תאבד אותה אם תחליף טלפון. אפשר להשתמש באפליקציה גם בלי להתחבר.</p>
+      <div class="acts"><button class="btn" id="goGoogle">התחברות עם Google</button><button class="btn line" id="acctClose">לא עכשיו</button></div>`;
+    $('dlgAcct').showModal();
+    $('goGoogle').onclick = () => signIn().catch(() => acctMsg('אין חיבור לאינטרנט. נסה שוב.'));
+    $('acctClose').onclick = () => $('dlgAcct').close();
+    return;
+  }
+  const c = await cloud();
+  const { data: prof } = await c.from('profiles').select('*').eq('id', S.user.id).maybeSingle();
+  if (!prof) return openRegister();
+  body.innerHTML = `<h2>${esc(prof.full_name)}</h2><p class="hint" dir="ltr" style="text-align:right">${esc(S.user.email)}</p>
+    <p class="hint">רשימת החשבוניות מגובה בחשבון. הקבצים עצמם נשארים בטלפון.</p>
+    <div class="acts"><button class="btn line" id="outBtn">התנתקות</button><button class="btn ghost" id="acctClose">סגירה</button></div>
+    <button class="btn danger" id="delAcct">מחיקת החשבון והנתונים שבו</button>`;
+  $('dlgAcct').showModal();
+  $('outBtn').onclick = async () => { await c.auth.signOut(); S.user = null; $('dlgAcct').close(); render(); toast('התנתקת.') };
+  $('acctClose').onclick = () => $('dlgAcct').close();
+  $('delAcct').onclick = async () => {
+    if (!confirm('למחוק את החשבון ואת רשימת החשבוניות שבו? הקבצים בטלפון יישארו.')) return;
+    await c.from('invoices').delete().eq('user_id', S.user.id);
+    await c.from('contacts').delete().eq('user_id', S.user.id);
+    const { error } = await c.from('profiles').delete().eq('id', S.user.id);
+    if (error) return acctMsg('המחיקה נכשלה: ' + error.message);
+    await c.auth.signOut(); S.user = null; $('dlgAcct').close(); render(); toast('החשבון נמחק.');
+  };
+}
+function openRegister() {
+  const meta = S.user.user_metadata || {};
+  $('acctBody').innerHTML = `<h2>עוד רגע מסיימים</h2>
+    <p class="hint">כמה פרטים כדי לפתוח את החשבון.</p>
+    <form id="regForm" style="display:grid;gap:12px">
+      <label class="field">שם מלא<input name="full_name" required value="${esc(meta.full_name || meta.name || '')}"></label>
+      <label class="field">טלפון (לא חובה)<input name="phone" type="tel" dir="ltr"></label>
+      <label class="field">סוג העסק<select name="business_type"><option value="">בחר</option><option>עוסק פטור</option><option>עוסק מורשה</option><option>חברה בע״מ</option><option>אחר</option></select></label>
+      <label class="field">שם רואה החשבון (לא חובה)<input name="accountant_name"></label>
+      <label class="field">מייל רואה החשבון (לא חובה)<input name="accountant_email" type="email" dir="ltr"></label>
+      <label class="check"><input type="checkbox" name="consent" required>קראתי את <a href="privacy.html" target="_blank">מדיניות הפרטיות</a> ואני מסכים שהפרטים והרשימה יישמרו בחשבון שלי.</label>
+      <div class="acts"><button class="btn">פתיחת החשבון</button></div>
+    </form>`;
+  if (!$('dlgAcct').open) $('dlgAcct').showModal();
+  $('regForm').onsubmit = async (e) => {
+    e.preventDefault(); const f = e.target.elements, c = await cloud();
+    const { error } = await c.from('profiles').insert({ id: S.user.id, email: S.user.email, full_name: f.full_name.value.trim(), phone: f.phone.value.trim() || null,
+      business_type: f.business_type.value || null, accountant_name: f.accountant_name.value.trim() || null, accountant_email: f.accountant_email.value.trim() || null, consent_at: new Date().toISOString() });
+    if (error) return acctMsg('שמירת הפרטים נכשלה: ' + error.message);
+    if (f.accountant_email.value.trim()) {
+      const em = f.accountant_email.value.trim().toLowerCase();
+      if (!S.contacts.some(x => x.email === em)) await DB.put('contacts', { id: uid(), name: f.accountant_name.value.trim() || 'רואה החשבון', email: em, phone: '' });
+    }
+    $('dlgAcct').close(); toast('החשבון נפתח.'); await load(); cloudSync();
+  };
+}
+async function cloudSync() {
+  if (!S.user || !sb) return;
+  const rows = S.invoices.map(i => ({ user_id: S.user.id, gmail_message_id: 'local:' + i.id, part_id: 'file', subject: i.vendor, sender: i.vendor, file_name: i.fileName,
+    doc_type: i.type, doc_number: i.number, doc_date: /^\d{4}-\d{2}-\d{2}$/.test(i.date || '') ? i.date : null, total: i.total ?? null, vat: i.vat ?? null,
+    before_vat: i.before ?? null, withholding: i.withholding ?? null, allocation_number: i.allocation, needs_allocation: !!i.needsAlloc, amount_source: 'pdf' }));
+  if (rows.length) await sb.from('invoices').upsert(rows, { onConflict: 'user_id,gmail_message_id,part_id' });
+}
+async function cloudDelete(id) { if (S.user && sb) await sb.from('invoices').delete().eq('gmail_message_id', 'local:' + id) }
+$('acctBtn').onclick = () => openAcct().catch(() => toast('אין חיבור לאינטרנט.'));
+
+/* ========== הפעלה ========== */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+(async () => {
+  await load();
+  await takeShared();
+  // חוזרים מההתחברות: יש קוד בכתובת, או שכבר יש חיבור שמור
+  if (/[?&]code=/.test(location.search) || Object.keys(localStorage).some(k => k.startsWith('sb-'))) {
+    try {
+      const c = await cloud(); const { data } = await c.auth.getSession(); S.user = data.session?.user || null;
+      if (location.search) history.replaceState(null, '', location.pathname);
+      if (S.user) {
+        const { data: prof } = await c.from('profiles').select('id').eq('id', S.user.id).maybeSingle();
+        if (!prof) openRegister(); else { c.from('profiles').update({ last_login_at: new Date().toISOString() }).eq('id', S.user.id); cloudSync() }
+      }
+      render();
+    } catch (_) {}
+  }
+})();
 </script>
 </body>
 </html>

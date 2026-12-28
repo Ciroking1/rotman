@@ -6,4 +6,5 @@
 - באנדרואיד אפשר לשתף קובץ ממייל או מוואטסאפ ישירות לאפליקציה.
 - חשבון משתמש (לא חובה) שומר את רשימת החשבוניות בענן.
 
-פתיחה: https://ciroking1.github.io/rotman/
+אתר: https://ciroking1.github.io/rotman/
+אפליקציה: https://ciroking1.github.io/rotman/app/

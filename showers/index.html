@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>רוטמן מקלחונים</title>
+<meta name="claude:search" content="A multi-page website for a glass works company that makes custom shower enclosures, bath screens, glass railings, kitchen backsplashes, partitions, sliding doors and mirrors. Visitors browse a portfolio with category filters and a full-screen viewer, read a page for each product, and design a shower or a mirror in a realistic 3D room they can rotate, or place it on a photo of their own bathroom, and send the result, and reach the workshop through a form that opens a WhatsApp message. Calm architectural look with warm stone tones, light Hebrew type, fine line drawings and a brass accent. A business website or showroom catalogue.">
+<meta name="description" content="רוטמן עבודות זכוכית, יהוד: תכנון, ייצור והתקנה של מקלחונים, אמבטיונים, מעקות זכוכית, חיפויי מטבח, מחיצות ומראות בהתאמה אישית. הדמיית מקלחון ומראה בתלת־ממד.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="רוטמן מקלחונים | זכוכית בהתאמה אישית">
+<meta property="og:description" content="מקלחונים ועבודות זכוכית בהתאמה אישית, עם הדמיה תלת־ממדית של המקלחון או המראה לפני שמזמינים.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23151514'/%3E%3Crect x='7' y='4.5' width='14' height='19' rx='1' fill='none' stroke='%23F7F6F3' stroke-width='1.4'/%3E%3Cpath d='M10 13l6-6M10 18l8-8' stroke='%2386ADA4' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&display=swap">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F3,#121211);--ink:light-dark(#151514,#EDEBE7);--mute:light-dark(#5E5B56,#A9A59E);--line:light-dark(#DAD6CE,#2E2D2A);--stone:light-dark(#ECE8E1,#1B1B19);--deep:light-dark(#1A1B19,#0C0C0B);--acc:light-dark(#7A5C34,#C9A876);--glass:light-dark(rgba(110,165,155,.12),rgba(150,200,190,.08));--gedge:light-dark(#86ADA4,#5F857C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans Hebrew',Heebo,'Segoe UI',Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:300;line-height:1.08;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px)}h2{font-size:clamp(28px,3.1vw,40px)}h3{font-size:19px;font-weight:500;line-height:1.3}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.band{padding-block:clamp(56px,7.5vw,112px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.35vw,19px);color:var(--mute);max-width:34em;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:2px;text-decoration:none;font:500 16px/1 inherit;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:500}
+.lnk span{border-bottom:1px solid var(--acc);padding-bottom:2px}.lnk:hover{color:var(--acc)}
+.lnk svg,.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.num{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.ar{display:block}.ar *{fill:none;stroke:currentColor;stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}.ar .g{fill:var(--glass);stroke:var(--gedge)}.ar .b{stroke:var(--acc)}.ar .t{stroke-width:2.6}.ar .r{stroke:var(--gedge);opacity:.85}.ar .fr{fill:currentColor;opacity:.08;stroke:none}.ar .dt{fill:currentColor;stroke:none;opacity:.5}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.hd>.in{display:flex;align-items:center;gap:24px;min-height:76px}
+.wm{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.wm svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.3}.wm svg path{stroke:var(--gedge)}
+.wm b{display:block;font-weight:600;font-size:22px;line-height:1}.wm small{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1}
+.nav{display:flex;align-items:center;margin-inline-start:auto}
+.nav a,.nav button{font:inherit;font-size:15.5px;color:var(--ink);background:none;border:0;text-decoration:none;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.nav a:hover,.nav button:hover{color:var(--acc)}
+.nav [aria-current=page]{box-shadow:inset 0 -1px 0 var(--acc)}
+.nav button svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .2s}
+.nav button[aria-expanded=true] svg{transform:rotate(180deg)}
+.nav .tel{margin-inline-start:10px;padding-inline:18px;border:1px solid var(--line);border-radius:2px;font-weight:500}
+.navcats{display:none}
+.mb{display:none;margin-inline-start:auto;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:0;color:var(--ink);cursor:pointer}
+.mb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4}
+.mega{position:absolute;inset-inline:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 28px;box-shadow:0 30px 40px -30px rgba(0,0,0,.25)}
+.mega .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}
+.mega a{display:block;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.mega a b{display:block;font-weight:500}.mega a span{font-size:14px;color:var(--mute)}.mega a:hover b{color:var(--acc)}
+@media(max-width:900px){
+.mb{display:inline-flex}.nav{display:none}
+.nav.open{display:flex;position:fixed;top:77px;inset-inline:0;bottom:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:8px max(5vw,16px) 40px;overflow:auto}
+.nav.open>a{font-size:20px;padding:0;min-height:60px;border-bottom:1px solid var(--line)}
+.nav #pm{display:none}.nav .tel{margin:24px 0 0;justify-content:center;font-size:18px}
+.navcats{display:block;padding:12px 0 12px;border-bottom:1px solid var(--line)}
+.navcats>span{display:block;font-size:14px;color:var(--mute);padding:6px 0}
+.navcats a{font-size:16px!important;min-height:40px!important;padding:0!important;display:flex!important}
+.mega{display:none}}
+</style>
+<header class="hd">
+  <div class="in">
+    <a class="wm" href="#home" aria-label="רוטמן עבודות זכוכית, דף הבית">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="2.5" width="18" height="23" rx="1"/><path d="M9 13L16 6M9 19L19 9"/></svg>
+      <span><b>רוטמן</b><small>עבודות זכוכית</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="ראשי">
+      <a href="#projects">עבודות</a>
+      <button id="pm" type="button" aria-expanded="false" aria-controls="mega">מוצרים <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5L6 8.5L10 4.5"/></svg></button>
+      <div class="navcats"><span>מוצרים</span><div id="navcats"></div></div>
+      <a href="#design">הדמיה</a>
+      <a href="#about">אודות</a>
+      <a href="#contact">צור קשר</a>
+      <a class="tel" href="tel:0523431085"><span class="num">052-343-1085</span></a>
+    </nav>
+    <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="nav" aria-label="תפריט"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="mbi" d="M4 9H20M4 15H20"/></svg></button>
+  </div>
+  <div class="mega" id="mega" hidden><div class="in" id="megaIn"></div></div>
+</header>
+
+<main>
+<div data-view="home">
+
+<style>
+.hero{padding-top:clamp(28px,4.5vw,64px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hero h1{max-width:11em}
+.acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:36px}
+.facts{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:52px;padding-top:26px;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:clamp(32px,3.2vw,44px);font-weight:300;line-height:1}
+.facts span{display:block;font-size:15px;color:var(--mute);margin-top:8px}
+.pic{position:relative;aspect-ratio:1000/760;overflow:hidden;background:var(--stone)}
+.pic svg,.pic img{position:absolute;inset:0;width:100%;height:100%}.pic img{object-fit:cover}
+.r3{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:r3in .7s ease}
+@keyframes r3in{from{opacity:0}to{opacity:1}}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.pic{order:-1}}
+</style>
+<section class="band hero">
+  <div class="in">
+    <div>
+      <h1>מקלחונים ועבודות זכוכית בהתאמה אישית</h1>
+      <p class="lead">רוטמן עבודות זכוכית מתכננת, מייצרת ומתקינה זכוכית לבית ולעסק. אלפי לקוחות לאורך השנים, ושם שנבנה מעבודה לעבודה.</p>
+      <div class="acts">
+        <a class="btn" href="#projects">לתיק העבודות</a>
+        <a class="lnk" href="tel:0523431085">ייעוץ טלפוני&nbsp;<span class="num">052-343-1085</span></a>
+      </div>
+      <div class="facts">
+        <div><b dir="ltr">+17</b><span>שנות ניסיון</span></div>
+        <div><b>אלפי</b><span>מקלחונים ולקוחות</span></div>
+      </div>
+    </div>
+    <div class="pic" style="background:#141312">
+      <svg id="hv" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="הדמיה: מקלחון בחדר רחצה"></svg>
+      <img id="h3" class="r3" alt="הדמיה תלת־ממדית: מחיצת זכוכית למקלחת עם טיפות מים, פרזול זהב, מקלחת גשם וקיר שיש שחור" hidden>
+      <img src="photos/hero.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<style>
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:clamp(28px,3.4vw,48px)}
+.sec-h p{color:var(--mute);margin-top:12px;max-width:34em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.w{margin:0}
+.wb{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:zoom-in}
+.ph{position:relative;display:block;aspect-ratio:3/4;background:var(--stone);overflow:hidden;color:var(--mute)}
+.ph .ar{position:absolute;inset:0;margin:auto;width:46%;height:46%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.wb:hover .ph img{transform:scale(1.025)}
+.w figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding-top:12px;font-size:15.5px}
+.w figcaption b{font-weight:500}.w figcaption span{color:var(--mute);font-size:14px}
+.pnote{font-size:14px;color:var(--mute);margin-top:22px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <div class="sec-h">
+      <h2>עבודות נבחרות</h2>
+      <a class="lnk" href="#projects"><span>לכל העבודות</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M7.5 4.5L3 9L7.5 13.5"/></svg></a>
+    </div>
+    <div class="grid" id="fgrid"></div>
+    <p class="pnote" hidden>תצוגה זמנית: צילומי העבודות מהאתר הקיים ייכנסו למסגרות האלה.</p>
+  </div>
+</section>
+
+<style>
+.dzt .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;border-top:1px solid var(--line);padding-top:clamp(40px,5vw,72px)}
+.dzt a.pv{display:block;background:var(--stone)}.dzt svg{display:block;width:100%;height:auto}
+.dzt p{color:var(--mute);margin:18px 0 30px;max-width:30em}
+@media(max-width:860px){.dzt .in{grid-template-columns:1fr}}
+</style>
+<section class="band dzt" style="padding-top:0">
+  <div class="in">
+    <a class="pv" href="#design" data-pd="mirror" aria-label="מעבר להדמיה" style="position:relative;overflow:hidden"><svg id="dzh" viewBox="0 0 1000 760" role="img" aria-label="הדמיה לדוגמה: מראה עגולה עם מסגרת זהב מעל ארון רחצה"></svg><img id="dzh3" class="r3" alt="הדמיה תלת־ממדית: מראה עגולה עם מסגרת זהב מעל ארון רחצה, קיר טרקוטה" hidden></a>
+    <div>
+      <h2>מקלחון או מראה, בהדמיה לפני שמזמינים</h2>
+      <p>בוחרים מידות, זכוכית, צורה וגימור, ורואים את התוצאה בחדר תלת־ממדי שאפשר לסובב. אפשר גם להעלות תמונה של חדר הרחצה שלכם ולמקם עליה את המקלחון או המראה.</p>
+      <a class="btn" href="#design">להדמיה</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
+.idx a{display:flex;flex-direction:column;gap:8px;padding:28px 26px 26px;min-height:268px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background .2s}
+.idx a:hover{background:var(--stone)}
+.idx .ic{display:block;width:88px;height:88px;margin-bottom:auto;padding-bottom:20px}
+.idx .ic .ar{width:100%;height:100%}
+.idx p{font-size:15px;color:var(--mute)}
+@media(max-width:1000px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.idx a{padding:20px 16px;min-height:220px}.idx .ic{width:64px;height:64px}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <div class="sec-h">
+      <div><h2>מה אנחנו עושים</h2><p>זכוכית לבית ולעסק, בתכנון, בייצור ובהתקנה שלנו.</p></div>
+    </div>
+    <div class="idx" id="hidx"></div>
+  </div>
+</section>
+
+<style>
+.craft{background:var(--stone)}
+.craft .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,88px);align-items:center}
+.craft p{margin-top:20px;color:var(--mute);max-width:30em}
+.craft .lnk{margin-top:28px}
+.sp{width:100%;height:auto;display:block;max-width:600px;margin-inline:auto}
+.sp .g{fill:var(--glass);stroke:var(--gedge);stroke-width:1.5}.sp .b{fill:var(--acc)}.sp .st{fill:var(--gedge)}
+.sp .ld{fill:none;stroke:var(--mute);stroke-width:1}.sp .dot{fill:var(--acc)}.sp .fl{stroke:var(--ink);stroke-width:1.5}.sp .rf{fill:none;stroke:var(--gedge);stroke-width:1;opacity:.8}
+.sp text{font-family:'IBM Plex Sans Hebrew',Heebo,Arial,sans-serif;font-size:23px;font-weight:500;fill:var(--ink)}.sp .s2{font-weight:400;fill:var(--mute)}
+@media(max-width:860px){.craft .in{grid-template-columns:1fr}}
+</style>
+<section class="band craft">
+  <div class="in">
+    <div>
+      <h2>מה נכנס לכל מקלחון</h2>
+      <p>המקלחונים מיוצרים בארץ, לפי תו התקן והבטיחות המחמיר. את הדגם, הזכוכית והפרזול בוחרים יחד, לפי החדר ולפי הטעם שלכם.</p>
+      <a class="lnk" href="#showers"><span>לעמוד המקלחונים</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M7.5 4.5L3 9L7.5 13.5"/></svg></a>
+    </div>
+    <svg class="sp" viewBox="0 0 560 500" direction="ltr" role="img" aria-label="שרטוט של דלת מקלחון ודופן קבועה, עם סימון של הצירים, הידית, האטם המגנטי, עובי הזכוכית ואף המים">
+      <rect class="g" x="322" y="40" width="104" height="430"/>
+      <rect class="g" x="432" y="40" width="104" height="430"/>
+      <path class="rf" d="M334 150L404 80M334 186L418 102M444 330L520 254M444 362L526 280"/>
+      <rect class="st" x="538" y="40" width="6" height="430"/>
+      <rect class="b" x="546" y="30" width="8" height="440"/>
+      <rect class="b" x="422" y="84" width="14" height="34" rx="2"/>
+      <rect class="b" x="422" y="392" width="14" height="34" rx="2"/>
+      <rect class="b" x="508" y="214" width="6" height="104" rx="3"/>
+      <rect class="st" x="432" y="465" width="104" height="5"/>
+      <path class="fl" d="M300 471H560"/>
+      <path class="ld" d="M290 88H422M290 222H508M290 304H538M290 384H362M290 452L468 467"/>
+      <circle class="dot" cx="422" cy="88" r="4"/><circle class="dot" cx="508" cy="222" r="4"/><circle class="dot" cx="540" cy="304" r="4"/><circle class="dot" cx="362" cy="384" r="4"/><circle class="dot" cx="468" cy="467" r="4"/>
+      <text x="282" y="96" text-anchor="end">צירי ניקל לכל הגובה</text>
+      <text class="s2" x="282" y="126" text-anchor="end">פתיחה של 180°</text>
+      <text x="282" y="230" text-anchor="end">ידית ופרזול לבחירתכם</text>
+      <text x="282" y="312" text-anchor="end">אטם מגנטי לכל הגובה</text>
+      <text x="282" y="392" text-anchor="end">זכוכית מחוסמת</text>
+      <text class="s2" x="282" y="422" text-anchor="end">בעובי 6–8 מ״מ</text>
+      <text x="282" y="470" text-anchor="end">אף מים בתחתית הדלת</text>
+    </svg>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:44px 0 0;padding:0;list-style:none}
+.steps li{position:relative;padding-top:30px;border-top:1px solid var(--ink)}
+.steps li::before{content:"";position:absolute;top:-5px;inset-inline-start:0;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.steps h3{margin-bottom:8px}.steps p{font-size:15.5px;color:var(--mute)}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
+@media(max-width:440px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="in">
+    <h2>איך עובדים איתנו</h2>
+    <ol class="steps">
+      <li><h3>ייעוץ</h3><p>שיחת ייעוץ טלפונית, ללא עלות.</p></li>
+      <li><h3>תכנון</h3><p>בחירת דגם, זכוכית ופרזול, יחד איתכם.</p></li>
+      <li><h3>ייצור</h3><p>ייצור בארץ, לפי תו התקן.</p></li>
+      <li><h3>התקנה</h3><p>התקנה במקום, וליווי עד סוף העבודה.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(32px,4vw,56px)}
+.split p{color:var(--mute)}.split .lnk{margin-top:20px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="in split">
+    <h2>בית מלאכה ביהוד, ושם שנבנה לאורך שנים</h2>
+    <div>
+      <p>רוטמן עבודות זכוכית בע״מ פועלת מאזור התעשייה אלטלף ביהוד. כל עבודה מלווה משלב התכנון ועד ההתקנה, מתוך ארבעה דברים שאנחנו עומדים עליהם: מקצוענות, שירות, אמינות ועמידה בלוח הזמנים.</p>
+      <a class="lnk" href="#about"><span>עוד על החברה</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M7.5 4.5L3 9L7.5 13.5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.cta{background:var(--deep);color:#EDEBE7}
+.cta .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 80px;align-items:end}
+.cta p{color:#A9A59E;margin-top:14px}
+.cta dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 28px;margin:0;font-size:17px}
+.cta dt{color:#A9A59E;font-size:15px}.cta dd{margin:0}.cta dd a{text-decoration:none}
+.cta .acts{margin-top:30px}
+.cta .btn{background:#EDEBE7;color:#151514;border-color:#EDEBE7}.cta .btn:hover{background:transparent;color:#EDEBE7}
+.cta .lnk{color:#EDEBE7}.cta .lnk span{border-color:#C9A876}.cta .lnk:hover{color:#C9A876}
+@media(max-width:860px){.cta .in{grid-template-columns:1fr}}
+</style>
+<section class="band cta">
+  <div class="in">
+    <div>
+      <h2>יצירת קשר</h2>
+      <p>ייעוץ טלפוני ללא עלות, ותיאום ביקור לפי הצורך.</p>
+      <div class="acts">
+        <a class="btn" href="#contact">לטופס הפנייה</a>
+        <a class="lnk wa" href="#"><span>וואטסאפ</span></a>
+      </div>
+    </div>
+    <dl>
+      <dt>אביב רוטמן</dt><dd><a href="tel:0523431085" class="num">052-343-1085</a></dd>
+      <dt>טלפון נוסף</dt><dd><a href="tel:0546626122" class="num">054-662-6122</a></dd>
+      <dt>בית המלאכה</dt><dd>אזור התעשייה אלטלף, יהוד</dd>
+    </dl>
+  </div>
+</section>
+
+</div>
+
+<div data-view="projects" hidden>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 36px}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:2px;background:none;color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section class="band">
+  <div class="in">
+    <h1>עבודות</h1>
+    <p class="lead">מבחר עבודות שתכננו, ייצרנו והתקנו: מקלחונים, אמבטיונים, מעקות, חיפויים ומראות.</p>
+    <div class="chips" id="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
+    <div class="grid" id="pgrid"></div>
+    <p class="pnote" hidden>תצוגה זמנית: צילומי העבודות מהאתר הקיים ייכנסו למסגרות האלה.</p>
+  </div>
+</section>
+</div>
+
+<div data-view="products" hidden>
+<section class="band">
+  <div class="in">
+    <div class="sec-h"><div><h1>מוצרים</h1><p>כל המוצרים מתוכננים, מיוצרים ומותקנים בהתאמה למקום.</p></div></div>
+    <div class="idx" id="pidx"></div>
+  </div>
+</section>
+</div>
+
+<div data-view="cat" hidden>
+<style>
+.ch .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.crumb{font-size:14.5px;color:var(--mute);margin-bottom:20px}.crumb a{color:inherit}
+.ch .ph{aspect-ratio:4/3.3}.ch .ph .ar{width:40%;height:56%}
+.ch .acts{margin-top:30px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 56px;border-top:1px solid var(--line);padding-top:40px}
+.cols ul{list-style:none;padding:0;margin:14px 0 0}
+.cols li{padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.pn a{text-decoration:none;min-height:44px;display:inline-flex;flex-direction:column;justify-content:center}
+.pn small{color:var(--mute);font-size:13.5px}.pn b{font-weight:500}.pn a:hover b{color:var(--acc)}
+.pn a:last-child{text-align:end;margin-inline-start:auto}
+@media(max-width:860px){.ch .in{grid-template-columns:1fr}.ch .ph{order:-1}}
+</style>
+<div id="catv"></div>
+</div>
+
+<div data-view="design" hidden>
+<style>
+.dz-g{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,3.5vw,44px)}
+.dz-v{position:sticky;top:100px}
+.stage{position:relative;aspect-ratio:1000/760;background:var(--stone);overflow:hidden}
+.stage>svg{display:block;width:100%;height:100%}
+.stage.ph{aspect-ratio:auto}.stage.ph>svg{height:auto;max-height:74vh}
+.stage svg text{font-family:'IBM Plex Sans Hebrew',Heebo,Arial,sans-serif}
+#dz3{position:absolute;inset:0}
+.chips3{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dz-chip{position:absolute;left:0;top:0;background:#fff;color:#151514;border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:3px 11px;font:500 14px/1.3 'IBM Plex Sans Hebrew',Heebo,Arial,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.hint{position:absolute;top:12px;right:12px;background:rgba(21,21,20,.74);color:#fff;font-size:13.5px;padding:6px 12px;border-radius:2px;pointer-events:none;transition:opacity .6s}
+.stage .tl{position:absolute;bottom:12px;left:12px}
+.stage .ib{background:var(--bg)}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;color:var(--mute)}
+.empty p{max-width:24em}
+[data-h]{cursor:grab}[data-h]:focus{outline:none}[data-h]:focus-visible circle:last-child{stroke:var(--acc);stroke-width:5}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#dznote{margin-top:10px}
+.dz-c fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}
+.dz-c legend{font-size:14.5px;color:var(--mute);margin-bottom:10px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;display:inline-flex}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:2px;background:var(--bg);font-size:15px;cursor:pointer}
+.seg label:hover span{border-color:var(--ink)}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.seg i{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.rg{display:grid;gap:2px;margin-bottom:12px}
+.rg div{display:flex;justify-content:space-between;gap:12px;font-size:15.5px}
+.rg output{font-weight:500}
+.rg input{width:100%;min-height:36px;accent-color:var(--acc);margin:0}
+.phc{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
+.dz-sum{border-top:1px solid var(--line);padding-top:20px}
+.dz-sum dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:0;font-size:15.5px}
+.dz-sum dt{color:var(--mute)}.dz-sum dd{margin:0}
+.dz-c .acts{margin-top:24px}
+.dz-c .lnk{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:500}
+#dzmsg{font-size:14px;color:var(--mute);min-height:22px;margin-top:8px}
+@media(max-width:860px){.dz-g{grid-template-columns:1fr}.dz-v{top:77px;z-index:5;background:var(--bg);padding:0 0 8px}.stage.ph>svg{max-height:46vh;margin-inline:auto;width:auto;max-width:100%}.hint{font-size:13px;top:8px;right:8px}}
+</style>
+<section class="band">
+  <div class="in">
+    <h1>הדמיית מקלחון ומראה</h1>
+    <p class="lead">בחרו מקלחון או מראה, מידות, זכוכית וגימור, וראו את התוצאה בחדר תלת־ממדי שאפשר לסובב. אפשר גם להעלות תמונה של חדר הרחצה שלכם ולמקם עליה את המוצר.</p>
+    <div class="dz-g">
+      <div class="dz-v">
+        <div class="stage" id="stage">
+          <svg id="dzs" viewBox="0 0 1000 760" role="img" aria-label="הדמיה של המוצר שנבחר"></svg>
+          <div id="dz3" hidden>
+            <div class="chips3" id="dzchips"></div>
+            <span class="hint" id="dzhint">גררו כדי לסובב · צביטה או גלגלת להתקרבות</span>
+            <div class="tl"><button type="button" class="ib" id="dzreset" aria-label="חזרה לזווית ההתחלתית"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3.5V6h2.5"/></svg></button></div>
+          </div>
+          <div class="empty" id="dzempty" hidden>
+            <p>העלו תמונה של חדר הרחצה, ואז גררו את הנקודות לפינות המקום שבו יעמוד המוצר.</p>
+            <label class="btn" for="f-photo">העלאת תמונה</label>
+          </div>
+        </div>
+        <p class="fine" id="dznote"></p>
+      </div>
+      <form class="dz-c" id="dzf" novalidate>
+        <input type="file" id="f-photo" accept="image/*" class="vh" tabindex="-1">
+        <fieldset><legend>מוצר</legend><div class="seg" id="g-pd"></div></fieldset>
+        <fieldset><legend>תצוגה</legend><div class="seg" id="g-sc"></div>
+          <div class="phc" id="ph-ctl" hidden><label class="lnk" for="f-photo"><span>תמונה אחרת</span></label><button type="button" class="lnk" id="ph-reset"><span>איפוס המיקום</span></button></div>
+        </fieldset>
+        <div id="sh-ctl">
+          <fieldset><legend>סוג</legend><div class="seg" id="g-t"></div></fieldset>
+          <fieldset id="fs-dr"><legend>פתיחה</legend><div class="seg" id="g-dr"></div></fieldset>
+          <fieldset><legend>מידות</legend>
+            <div class="rg"><div><label for="r-w" id="lb-w">רוחב</label><output id="o-w" for="r-w"></output></div><input type="range" id="r-w" min="70" max="180" step="5" value="120"></div>
+            <div class="rg" id="rg-p"><div><label for="r-p" id="lb-p">עומק</label><output id="o-p" for="r-p"></output></div><input type="range" id="r-p" min="70" max="120" step="5" value="90"></div>
+            <div class="rg"><div><label for="r-h" id="lb-h">גובה</label><output id="o-h" for="r-h"></output></div><input type="range" id="r-h" min="180" max="220" step="5" value="200"></div>
+          </fieldset>
+          <fieldset><legend>זכוכית</legend><div class="seg" id="g-gl"></div><div class="seg" id="g-th" style="margin-top:8px"></div></fieldset>
+          <fieldset><legend>גימור הפרזול</legend><div class="seg" id="g-fn"></div></fieldset>
+        </div>
+        <div id="mi-ctl" hidden>
+          <fieldset><legend>צורה</legend><div class="seg" id="g-ms"></div></fieldset>
+          <fieldset><legend>מידות</legend>
+            <div class="rg"><div><label for="r-mw" id="lb-mw">רוחב</label><output id="o-mw" for="r-mw"></output></div><input type="range" id="r-mw" min="40" max="150" step="5" value="80"></div>
+            <div class="rg" id="rg-mh"><div><label for="r-mh">גובה</label><output id="o-mh" for="r-mh"></output></div><input type="range" id="r-mh" min="40" max="140" step="5" value="100"></div>
+          </fieldset>
+          <fieldset><legend>מסגרת</legend><div class="seg" id="g-mf"></div></fieldset>
+        </div>
+        <fieldset id="fs-wl"><legend>קיר בחדר</legend><div class="seg" id="g-wl"></div></fieldset>
+        <div class="dz-sum"><dl id="dzsum"></dl></div>
+        <div class="acts"><a class="btn" id="dzsend" href="#">שליחת ההדמיה בוואטסאפ</a><button type="button" class="lnk" id="dzcopy"><span>העתקת הפרטים</span></button></div>
+        <p id="dzmsg" aria-live="polite"></p>
+        <p class="fine">ההדמיה להמחשה בלבד. המידות, הדגם והחומרים הסופיים נקבעים במדידה ובייעוץ.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</div>
+
+<div data-view="about" hidden>
+<style>
+.vals{background:var(--stone)}
+.vals ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
+.vals li{padding:26px 0 4px;font-size:clamp(24px,2.4vw,32px);font-weight:300;line-height:1.15;border-inline-start:1px solid var(--line);padding-inline-start:24px}
+.vals li:first-child{border-inline-start:0;padding-inline-start:0}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 56px}
+.c3 h3{margin-bottom:12px}.c3 p{color:var(--mute);font-size:16px}.c3 a{color:var(--ink)}
+@media(max-width:860px){.vals ul{grid-template-columns:repeat(2,minmax(0,1fr))}.vals li:nth-child(3){border-inline-start:0;padding-inline-start:0}.c3{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="in">
+    <h1>רוטמן עבודות זכוכית</h1>
+    <p class="lead">חברה ותיקה לתכנון, ייצור והתקנה של מקלחונים ומוצרי זכוכית לבית ולעסק, עם יותר מ־17 שנות ניסיון ואלפי לקוחות.</p>
+  </div>
+</section>
+<section class="band vals">
+  <div class="in">
+    <h2>על מה אנחנו עומדים</h2>
+    <ul><li>מקצוענות</li><li>שירות</li><li>אמינות</li><li>עמידה בלוח הזמנים</li></ul>
+  </div>
+</section>
+<section class="band">
+  <div class="in c3">
+    <div><h3>מה אנחנו עושים</h3><p>מקלחונים ואמבטיונים, מעקות זכוכית, חיפויי מטבח בהדפסה דיגיטלית, מחיצות ודלתות הזזה, מראות, ויטרינות, הדפסה קרמית על זכוכית ועבודות זכוכית מיוחדות.</p></div>
+    <div><h3>איך אנחנו עובדים</h3><p>כל עבודה מתחילה בייעוץ, ממשיכה בתכנון ובבחירת חומרים יחד עם הלקוח, ומסתיימת בהתקנה. הייצור נעשה בארץ, לפי תו התקן והבטיחות המחמיר.</p></div>
+    <div><h3>איפה אנחנו</h3><p>בית המלאכה נמצא באזור התעשייה אלטלף ביהוד.<br><a href="https://waze.com/ul?q=%D7%90%D7%9C%D7%98%D7%9C%D7%A3%20%D7%99%D7%94%D7%95%D7%93">ניווט ב-Waze</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=%D7%90%D7%9C%D7%98%D7%9C%D7%A3%20%D7%90%D7%96%D7%95%D7%A8%20%D7%94%D7%AA%D7%A2%D7%A9%D7%99%D7%99%D7%94%20%D7%99%D7%94%D7%95%D7%93">מפה</a></p></div>
+  </div>
+</section>
+</div>
+
+<div data-view="contact" hidden>
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px);align-items:start}
+.ct dl{display:grid;grid-template-columns:max-content 1fr;gap:14px 28px;margin:40px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.ct dt{color:var(--mute);font-size:15px}.ct dd{margin:0}.ct dd a{text-decoration:none}
+form{display:grid;gap:22px;background:var(--stone);padding:clamp(24px,3.5vw,44px)}
+.fld{display:grid;gap:6px}
+.fld label{font-size:14.5px;color:var(--mute)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:12px 14px;min-height:48px;width:100%}
+.fld textarea{resize:vertical;min-height:120px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink);outline:none}
+.fine{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="in ct">
+    <div>
+      <h1>צור קשר</h1>
+      <p class="lead">ייעוץ טלפוני ללא עלות. ספרו לנו על החלל ועל מה שאתם מחפשים, ונחזור אליכם.</p>
+      <dl>
+        <dt>אביב רוטמן</dt><dd><a href="tel:0523431085" class="num">052-343-1085</a></dd>
+        <dt>טלפון נוסף</dt><dd><a href="tel:0546626122" class="num">054-662-6122</a></dd>
+        <dt>בית המלאכה</dt><dd>אזור התעשייה אלטלף, יהוד<br><a href="https://waze.com/ul?q=%D7%90%D7%9C%D7%98%D7%9C%D7%A3%20%D7%99%D7%94%D7%95%D7%93" style="text-decoration:underline">ניווט ב-Waze</a></dd>
+      </dl>
+    </div>
+    <form id="cf" novalidate>
+      <div class="fld"><label for="f-name">שם</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
+      <div class="fld"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" style="text-align:right"></div>
+      <div class="fld"><label for="f-service">נושא</label><select id="f-service" name="service"></select></div>
+      <div class="fld"><label for="f-msg">כמה מילים על העבודה</label><textarea id="f-msg" name="msg"></textarea></div>
+      <a class="btn" id="send" href="#">שליחה בוואטסאפ</a>
+      <p class="fine">הפנייה נפתחת כהודעת וואטסאפ לאביב רוטמן, <span class="num">052-343-1085</span>.</p>
+    </form>
+  </div>
+</section>
+</div>
+</main>
+
+<style>
+.ft{background:var(--deep);color:#A9A59E;padding:clamp(48px,6vw,80px) max(5vw,16px) 28px;border-top:1px solid #2A2A27}
+.ft .in{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:36px}
+.ft .wm{color:#EDEBE7}.ft .wm small{color:#A9A59E}
+.ft p{font-size:15px;margin-top:16px;max-width:22em}
+.ft h4{color:#EDEBE7;font-weight:500;font-size:15px;margin:0 0 12px;line-height:1.4}
+.ft a{color:#A9A59E;text-decoration:none;display:block;padding:5px 0;font-size:15px}
+.ft a:hover{color:#EDEBE7}
+.ft .cp{grid-column:1/-1;border-top:1px solid #2E2D2A;padding-top:22px;margin-top:12px;font-size:13.5px}
+@media(max-width:860px){.ft .in{grid-template-columns:1fr 1fr}.ft .in>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="ft">
+  <div class="in">
+    <div>
+      <a class="wm" href="#home" aria-label="רוטמן עבודות זכוכית, דף הבית"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="2.5" width="18" height="23" rx="1"/><path d="M9 13L16 6M9 19L19 9"/></svg><span><b>רוטמן</b><small>עבודות זכוכית</small></span></a>
+      <p>מקלחונים ועבודות זכוכית בהתאמה אישית, לבית ולעסק.</p>
+    </div>
+    <div><h4>מוצרים</h4><div id="fcats"></div></div>
+    <div><h4>החברה</h4><a href="#projects">עבודות</a><a href="#design">הדמיית מקלחון ומראה</a><a href="#about">אודות</a><a href="#contact">צור קשר</a></div>
+    <div><h4>פרטים</h4><a href="tel:0523431085" class="num" style="text-align:right">052-343-1085</a><a href="tel:0546626122" class="num" style="text-align:right">054-662-6122</a><a href="https://waze.com/ul?q=%D7%90%D7%9C%D7%98%D7%9C%D7%A3%20%D7%99%D7%94%D7%95%D7%93">אזור התעשייה אלטלף, יהוד</a></div>
+    <div class="cp">© 2026 רוטמן עבודות זכוכית בע״מ</div>
+  </div>
+</footer>
+
+<style>
+#lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
+#lb::backdrop{background:rgba(0,0,0,.55)}
+.lbt{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;padding-inline:max(4vw,16px);border-bottom:1px solid var(--line);font-size:15px;color:var(--mute)}
+.ib{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid var(--line);border-radius:2px;color:var(--ink);cursor:pointer}
+.ib:hover{border-color:var(--ink)}.ib:disabled{opacity:.35;cursor:default}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+.lbs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:calc(100dvh - 68px - 84px);scrollbar-width:none}
+.lbs::-webkit-scrollbar{display:none}
+.lbs figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 16px 0}
+.lbs .ph{height:100%;max-height:calc(100dvh - 240px);aspect-ratio:3/4;width:auto;max-width:100%}
+.lbs .ph img{object-fit:contain}
+.lbs figcaption{font-size:16px;text-align:center}.lbs figcaption span{color:var(--mute);margin-inline-start:10px;font-size:14.5px}
+.lbn{display:flex;justify-content:center;gap:12px;height:84px;align-items:center}
+.tt{position:fixed;bottom:24px;left:24px;z-index:30;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.tt:hover{border-color:var(--ink)}.tt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+</style>
+<dialog id="lb" aria-label="תצוגת עבודות">
+  <div class="lbt"><span id="lbc"></span><button class="ib" id="lbx" type="button" aria-label="סגירה"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15"/></svg></button></div>
+  <div class="lbs" id="lbs"></div>
+  <div class="lbn">
+    <button class="ib" id="lbp" type="button" aria-label="העבודה הקודמת"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M12.5 5.5L17 10L12.5 14.5"/></svg></button>
+    <button class="ib" id="lbn" type="button" aria-label="העבודה הבאה"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M7.5 5.5L3 10L7.5 14.5"/></svg></button>
+  </div>
+</dialog>
+<button class="tt" id="tt" type="button" aria-label="חזרה לראש העמוד" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4.5 7.5L9 3L13.5 7.5"/></svg></button>
+
+<script src="viz.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const WA='972523431085', wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const arrow='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M7.5 4.5L3 9L7.5 13.5"/></svg>';
+const process=['ייעוץ טלפוני ללא עלות','תכנון ובחירת חומרים יחד איתכם','ייצור בארץ, לפי תו התקן','התקנה במקום וליווי עד הסוף'];
+
+const C={
+  'showers':{n:'מקלחונים',s:'בהתאמה מלאה למידות ולסגנון של החדר',i:'מקלחונים מזכוכית מחוסמת, בהתאמה מלאה למידות החדר ולסגנון שלו. עשרות דגמים, קלאסיים וחדשניים, עם פרזול וחומרים שבוחרים יחד איתנו.',ty:['בהתאמה אישית','מעוצבים','יוקרתיים','פינתיים','חזיתיים','לפי מידה'],sp:['זכוכית מחוסמת בעובי 6–8 מ״מ','צירי ניקל לכל הגובה, פתיחה של 180°','אטמים מגנטיים לכל הגובה','אפי מים בדלתות','ייצור בארץ לפי תו התקן']},
+  'bath-screens':{n:'אמבטיונים',s:'מחיצת זכוכית שהופכת אמבטיה לפינת מקלחת',i:'אמבטיון סוגר את האמבטיה בזכוכית, כך שאפשר להתקלח בה בלי להרטיב את החדר. מותאם למידות האמבטיה ולכיוון הפתיחה הנוח.',ty:['אמבטיון פינתי','אמבטיון הזזה']},
+  'railings':{n:'מעקות זכוכית',s:'למדרגות ולמרפסות, בקו נקי ופתוח',i:'מעקות זכוכית למדרגות פנים ולמרפסות. הזכוכית שומרת על בטיחות בלי לחסום את המבט ואת האור.',ty:['מעקות למדרגות','מעקה למדרגות פנים','מעקות למרפסת','פרזול למעקות זכוכית']},
+  'kitchen':{n:'חיפויי מטבח',s:'זכוכית בהדפסה דיגיטלית בין השיש לארונות',i:'חיפוי זכוכית לקיר המטבח, בהדפסה דיגיטלית לפי בחירה. משטח רציף אחד במקום אריחים ופוגות.',ty:['חיפוי מטבח מודרני','הדפסה דיגיטלית לפי בחירה']},
+  'partitions':{n:'מחיצות זכוכית',s:'חלוקת חללים במשרד בלי לחסום את האור',i:'מחיצות זכוכית למשרדים ולחללי עבודה. חלוקה ברורה של החלל, עם אור טבעי שעובר מחדר לחדר.'},
+  'sliding-doors':{n:'דלתות הזזה',s:'דלתות זכוכית שחוסכות את מרחב הפתיחה',i:'דלתות הזזה מזכוכית לבית ולמשרד. פתרון שחוסך את מרחב הפתיחה של דלת רגילה ומשאיר את החלל פתוח.'},
+  'mirrors':{n:'מראות',s:'לחדר הרחצה ולכל קיר בבית, לפי מידה',i:'מראות לחדר הרחצה ומראות קיר, בחיתוך לפי מידה ובעיצוב שמתאים לחלל.',ty:['מראות למקלחת','מראות קיר','עיצוב מראות על הקיר']},
+  'ceramic-print':{n:'הדפסה קרמית על זכוכית',s:'הדפסה שנצרבת לזכוכית ונשארת לאורך שנים',i:'בהדפסה קרמית הצבע נצרב לתוך הזכוכית בחום גבוה, ולכן הוא עמיד לשחיקה ולאור. מתאים לחיפויים, למחיצות ולעבודות עיצוב.'}
+};
+const K=Object.keys(C);
+
+let dots='';
+for(let y=138;y>88;y-=6)for(let x=36;x<=124;x+=6)dots+=`<circle class="dt" cx="${x}" cy="${y}" r="${(2.6*(y-88)/50).toFixed(2)}"/>`;
+const D={
+  'showers':'<path d="M20 14V140M8 140H152"/><rect class="g" x="40" y="32" width="50" height="108"/><rect class="g" x="92" y="32" width="40" height="108"/><path class="b" d="M20 32H40M104 14V24M92 24H116M97 72V104"/><path class="b t" d="M90 42V52M90 118V128"/><path class="r" d="M48 60L70 38M48 72L78 42"/>',
+  'bath-screens':'<path d="M8 140H152M146 16V140"/><path d="M14 100H146V122Q146 132 136 132H24Q14 132 14 122Z"/><path d="M26 132V140M134 132V140"/><rect class="g" x="96" y="36" width="48" height="64"/><path class="b" d="M146 34H130M124 38H136"/><path class="b t" d="M144 46V56M144 80V90"/><path class="r" d="M104 64L120 48M104 76L128 52"/>',
+  'railings':'<path d="M8 140H40V124H60V108H80V92H100V76H120V60H152"/><path class="g" d="M26 129L70 94V54L26 89Z"/><path class="g" d="M74 91L118 56V16L74 51Z"/><path class="b t" d="M26 131L70 96M74 93L118 58"/><path class="r" d="M34 104L50 84M80 66L96 46"/>',
+  'kitchen':'<rect x="14" y="18" width="132" height="36"/><path d="M58 18V54M102 18V54M40 46H50M84 46H94M128 46H138"/><rect class="g" x="14" y="54" width="132" height="42"/><path class="r" d="M18 74C38 62 58 86 80 72S122 60 142 78M18 86C44 76 70 94 96 84S130 76 142 88"/><rect x="10" y="96" width="140" height="7"/><rect x="14" y="103" width="132" height="37"/><path d="M58 103V140M102 103V140"/><path class="b" d="M112 96V84Q112 78 118 78H124"/>',
+  'partitions':'<path d="M8 20H152M8 140H152"/><path class="b t" d="M14 22H146M14 138H146"/><rect class="g" x="14" y="24" width="40" height="112"/><rect class="g" x="56" y="24" width="40" height="112"/><rect class="g" x="98" y="24" width="48" height="112"/><rect class="fr" x="14" y="74" width="132" height="8"/><path class="b t" d="M89 66V96"/><path class="r" d="M20 60L40 40M104 64L128 40"/>',
+  'sliding-doors':'<path d="M8 140H152"/><path class="b t" d="M14 24H146"/><circle cx="34" cy="27" r="2.5"/><circle cx="70" cy="27" r="2.5"/><circle cx="90" cy="27" r="2.5"/><circle cx="126" cy="27" r="2.5"/><rect class="g" x="20" y="30" width="64" height="108"/><rect class="g" x="76" y="30" width="64" height="108"/><path class="b" d="M82 70V100"/><path d="M98 86H124M118 80L124 86L118 92"/><path class="r" d="M28 64L50 42M84 124L110 98"/>',
+  'mirrors':'<path d="M8 140H152"/><path class="g" d="M52 88V44A28 28 0 0 1 108 44V88Z"/><path class="r" d="M62 60L82 40M62 76L92 46"/><path d="M30 104H130"/><rect x="36" y="104" width="88" height="30"/><path d="M80 104V134M64 104Q80 114 96 104"/><path class="b" d="M80 104V96Q80 92 86 92"/>',
+  'ceramic-print':'<path class="g" d="M30 24H130V144H30Z"/><path d="M30 24L36 18H136V138L130 144M130 24L136 18"/>'+dots
+};
+const art=k=>`<svg class="ar" viewBox="0 0 160 160" aria-hidden="true">${D[k]}</svg>`;
+
+const W=[
+  {t:'מקלחון יוקרתי',c:'showers',f:'w01.jpg'},
+  {t:'מקלחון חזיתי עם פרזול זהב',c:'showers',f:'w02.jpg'},
+  {t:'מקלחון שקוף בחדר רחצה שחור',c:'showers',f:'w03.jpg'},
+  {t:'מקלחון מול קיר בגוון כתום',c:'showers',f:'w04.jpg'},
+  {t:'מקלחון פינתי',c:'showers',f:'w05.jpg'},
+  {t:'מקלחון מעוצב',c:'showers',f:'w06.jpg'},
+  {t:'מקלחון בהתאמה אישית',c:'showers',f:'w07.jpg'},
+  {t:'אמבטיון יוקרתי',c:'bath-screens',f:'w08.jpg'},
+  {t:'אמבטיון בהתאמה אישית',c:'bath-screens',f:'w09.jpg'},
+  {t:'מעקה זכוכית למדרגות',c:'railings',f:'w10.jpg'},
+  {t:'מעקות זכוכית',c:'railings',f:'w11.jpg'},
+  {t:'חיפוי מטבח',c:'kitchen',f:'w12.jpg'},
+  {t:'מראות',c:'mirrors',f:'w13.jpg'}
+];
+
+document.addEventListener('error',e=>{
+  const t=e.target;
+  if(t.tagName!=='IMG')return;
+  t.remove();
+  if(t.closest('.ph'))$$('.pnote').forEach(n=>n.hidden=false);
+},true);
+
+const tile=p=>`<figure class="w"><button class="wb" type="button" data-i="${W.indexOf(p)}" aria-label="הגדלה: ${p.t}"><span class="ph">${art(p.c)}<img src="photos/${p.f}" alt="${p.t}" loading="lazy"></span></button><figcaption><b>${p.t}</b><span>${C[p.c].n}</span></figcaption></figure>`;
+const fill=(el,list)=>{el.innerHTML=list.map(tile).join('');el._list=list};
+const idx=el=>{el.innerHTML=K.map(k=>`<a href="#${k}"><span class="ic">${art(k)}</span><h3>${C[k].n}</h3><p>${C[k].s}</p></a>`).join('')};
+
+fill($('#fgrid'),[0,1,7,9,11,2].map(i=>W[i]));
+idx($('#hidx'));idx($('#pidx'));
+$('#megaIn').innerHTML=K.map(k=>`<a href="#${k}"><b>${C[k].n}</b><span>${C[k].s}</span></a>`).join('');
+$('#navcats').innerHTML=K.map(k=>`<a href="#${k}">${C[k].n}</a>`).join('');
+$('#fcats').innerHTML=K.map(k=>`<a href="#${k}">${C[k].n}</a>`).join('');
+$$('.wa').forEach(a=>a.href=wa('שלום, אשמח לקבל ייעוץ.'));
+
+let filt='all';
+const PC=['all',...K.filter(k=>W.some(p=>p.c===k))];
+const renderP=()=>{
+  $('#chips').innerHTML=PC.map(k=>`<button type="button" data-f="${k}" aria-pressed="${k===filt}">${k==='all'?'הכל':C[k].n}</button>`).join('');
+  fill($('#pgrid'),filt==='all'?W:W.filter(p=>p.c===filt));
+};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;renderP()});
+
+const renderCat=k=>{
+  const c=C[k],ws=W.filter(p=>p.c===k),i=K.indexOf(k),pv=K[(i-1+K.length)%K.length],nx=K[(i+1)%K.length];
+  const blk=(h,arr)=>arr&&arr.length?`<div><h3>${h}</h3><ul>${arr.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+  const pic=ws[0]?`<img src="photos/${ws[0].f}" alt="${ws[0].t}">`:'';
+  $('#catv').innerHTML=`
+  <section class="band ch"><div class="in">
+    <div>
+      <nav class="crumb" aria-label="מיקום"><a href="#products">מוצרים</a> / <span>${c.n}</span></nav>
+      <h1>${c.n}</h1>
+      <p class="lead">${c.i}</p>
+      <div class="acts">
+        <a class="lnk" href="${wa('שלום, אשמח לייעוץ לגבי '+c.n+'.')}"><span>ייעוץ בוואטסאפ</span></a>
+        <a class="lnk" href="tel:0523431085"><span class="num">052-343-1085</span></a>
+        ${k==='showers'||k==='bath-screens'?'<a class="lnk" href="#design" data-pd="shower"><span>עיצוב בהדמיה</span></a>':k==='mirrors'?'<a class="lnk" href="#design" data-pd="mirror"><span>עיצוב בהדמיה</span></a>':''}
+      </div>
+    </div>
+    <span class="ph">${art(k)}${pic}</span>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="in">
+    <div class="cols">${blk('סוגים',c.ty)}${blk('פרטים',c.sp)}${blk('איך זה עובד',process)}</div>
+  </div></section>
+  ${ws.length?`<section class="band" style="padding-top:0"><div class="in"><div class="sec-h"><h2>עבודות</h2>${ws.length>3?`<a class="lnk" href="#projects"><span>לכל העבודות</span>${arrow}</a>`:''}</div><div class="grid" id="cgrid"></div></div></section>`:''}
+  <section class="band" style="padding-top:0"><div class="in"><nav class="pn" aria-label="מוצרים נוספים">
+    <a href="#${pv}"><small>הקודם</small><b>${C[pv].n}</b></a>
+    <a href="#${nx}"><small>הבא</small><b>${C[nx].n}</b></a>
+  </nav></div></section>`;
+  if(ws.length)fill($('#cgrid'),ws);
+};
+
+const lb=$('#lb'),lbs=$('#lbs');let cur=0,L=[];
+const upd=()=>{$('#lbc').textContent=`${cur+1} מתוך ${L.length}`;$('#lbp').disabled=cur===0;$('#lbn').disabled=cur===L.length-1};
+const lbo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cur=+e.target.dataset.i;upd()}},{root:lbs,threshold:.6});
+const go=(i,b)=>{cur=Math.max(0,Math.min(L.length-1,i));lbs.children[cur]?.scrollIntoView({behavior:b||(rm.matches?'auto':'smooth'),inline:'center',block:'nearest'});upd()};
+const openLB=(list,i)=>{
+  L=list;
+  lbs.innerHTML=list.map((p,j)=>`<figure data-i="${j}"><span class="ph">${art(p.c)}<img src="photos/${p.f}" alt="${p.t}"></span><figcaption><b>${p.t}</b><span>${C[p.c].n}</span></figcaption></figure>`).join('');
+  lb.showModal();
+  [...lbs.children].forEach(f=>lbo.observe(f));
+  requestAnimationFrame(()=>go(i,'auto'));
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.wb');if(!b)return;
+  const list=b.closest('.grid')._list||W;
+  openLB(list,list.indexOf(W[+b.dataset.i]));
+});
+$('#lbx').onclick=()=>lb.close();
+$('#lbp').onclick=()=>go(cur-1);
+$('#lbn').onclick=()=>go(cur+1);
+lb.addEventListener('close',()=>{lbo.disconnect();lbs.innerHTML=''});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowRight'){e.preventDefault();go(cur-1)}});
+
+const pm=$('#pm'),mega=$('#mega'),nav=$('#nav'),mb=$('#mb');
+const closeMega=()=>{mega.hidden=true;pm.setAttribute('aria-expanded','false')};
+const closeNav=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');$('#mbi').setAttribute('d','M4 9H20M4 15H20');document.body.style.overflow=''};
+pm.onclick=()=>{const o=mega.hidden;mega.hidden=!o;pm.setAttribute('aria-expanded',String(o))};
+mb.onclick=()=>{const o=!nav.classList.contains('open');if(!o)return closeNav();nav.classList.add('open');mb.setAttribute('aria-expanded','true');$('#mbi').setAttribute('d','M6 6L18 18M18 6L6 18');document.body.style.overflow='hidden'};
+document.addEventListener('click',e=>{if(!mega.hidden&&!e.target.closest('#mega,#pm'))closeMega()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMega();closeNav()}});
+
+document.querySelectorAll('img[src]').forEach(i=>{if(i.complete&&!i.naturalWidth)i.remove()});
+const TY=[['corner','פינתי'],['front','חזיתי (נישה)'],['walkin','Walk-in'],['bath','אמבטיון']];
+const DR=[['hinge','דלת ציר'],['slide','דלת הזזה'],['fixed','מחיצה קבועה']];
+const GLS=[['clear','שקופה'],['frost','חלבית'],['smoke','מעושנת'],['band','עם פס מט']];
+const THS=[['8','8 מ״מ'],['6','6 מ״מ']];
+const FNS=[['black','שחור מט','linear-gradient(135deg,#56595C,#1C1D1E)'],['chrome','כרום','linear-gradient(135deg,#F4F6F7,#9AA2A8)'],['gold','זהב מוברש','linear-gradient(135deg,#F0DDB2,#A8834B)']];
+const WLS=[['stone','אבן בהירה','#E6DFD3'],['concrete','בטון כהה','#6F6C68'],['marble','שיש לבן','#F1EFEB'],['terra','טרקוטה','#C67858']];
+const PD=[['shower','מקלחון'],['mirror','מראה']];
+const SC=[['room','חדר תלת־ממדי'],['photo','התמונה שלי']];
+const MS=[['rect','מלבן'],['soft','פינות מעוגלות'],['arch','קשת'],['round','עגולה'],['oval','אובלית']];
+const MF=[['none','ללא מסגרת'],...FNS];
+const DT={
+  corner:{d:['hinge','slide'],w:[70,180],p:[70,120],h:[180,220],lw:'רוחב',lp:'עומק',lh:'גובה'},
+  front:{d:['hinge','slide'],w:[70,180],p:[70,120],h:[180,220],lw:'רוחב הנישה',lp:'עומק הנישה',lh:'גובה'},
+  walkin:{d:[],w:[80,180],p:[70,140],h:[180,220],lw:'רוחב אזור המקלחת',lp:'אורך המחיצה',lh:'גובה'},
+  bath:{d:['fixed','slide'],w:[150,180],p:null,h:[130,160],lw:'אורך האמבטיה',lh:'גובה המחיצה'}
+};
+const radios=(id,name,list)=>{$('#'+id).innerHTML=list.map(([v,l,c])=>`<label><input type="radio" name="${name}" id="${name}-${v}" value="${v}"><span>${c?`<i style="background:${c}"></i>`:''}${l}</span></label>`).join('')};
+radios('g-pd','pd',PD);radios('g-sc','sc',SC);radios('g-t','t',TY);radios('g-dr','dr',DR);radios('g-gl','gl',GLS);radios('g-th','th',THS);radios('g-fn','fn',FNS);radios('g-wl','wl',WLS);radios('g-ms','ms',MS);radios('g-mf','mf',MF);
+['pd-shower','sc-room','t-corner','dr-hinge','gl-clear','th-8','fn-black','wl-stone','ms-arch','mf-black'].forEach(i=>$('#'+i).checked=true);
+const rv=n=>{const e=$(`#dzf input[name="${n}"]:checked`);return e?e.value:''};
+const lab=(list,v)=>(list.find(x=>x[0]===v)||['',''])[1];
+let wasBath=false;
+const syncType=()=>{
+  const t=rv('t'),c=DT[t]||DT.corner,isB=t==='bath';
+  $('#fs-dr').hidden=!c.d.length;
+  DR.forEach(([v])=>{$('#dr-'+v).closest('label').hidden=!c.d.includes(v)});
+  if(c.d.length&&!c.d.includes(rv('dr')))$('#dr-'+c.d[0]).checked=true;
+  const setR=(id,[a,b])=>{const r=$('#r-'+id);r.min=a;r.max=b;r.value=Math.min(b,Math.max(a,+r.value))};
+  setR('w',c.w);setR('h',c.h);if(c.p)setR('p',c.p);
+  if(isB!==wasBath){$('#r-w').value=isB?170:120;$('#r-h').value=isB?145:200;wasBath=isB}
+  $('#rg-p').hidden=!c.p;
+  $('#lb-w').textContent=c.lw;$('#lb-h').textContent=c.lh;if(c.p)$('#lb-p').textContent=c.lp;
+};
+
+const PH={url:'',vw:1000,vh:750,Qs:null,B:null,Qm:null};
+const phDefaults=()=>{const w=PH.vw,h=PH.vh;PH.Qs=[[.36*w,.88*h],[.72*w,.86*h],[.72*w,.16*h],[.36*w,.14*h]];PH.B=[[.24*w,.78*h],[.24*w,.24*h]];PH.Qm=[[.4*w,.6*h],[.6*w,.6*h],[.6*w,.24*h],[.4*w,.24*h]]};
+const syncProd=()=>{
+  const mir=rv('pd')==='mirror',photo=rv('sc')==='photo',rd=rv('ms')==='round';
+  $('#sh-ctl').hidden=mir;$('#mi-ctl').hidden=!mir;$('#fs-wl').hidden=photo;$('#ph-ctl').hidden=!(photo&&PH.url);
+  $('#rg-mh').hidden=rd;$('#lb-mw').textContent=rd?'קוטר':'רוחב';
+  const r=$('#r-mw');r.max=rd?120:150;if(+r.value>+r.max)r.value=r.max;
+};
+const dzState=()=>{const t=rv('t')||'corner';return {prod:rv('pd'),sc:rv('sc'),type:t,door:DT[t].d.length?rv('dr'):'',w:+$('#r-w').value,p:+$('#r-p').value,h:+$('#r-h').value,glass:rv('gl'),th:rv('th'),fin:rv('fn'),wall:rv('wl'),ms:rv('ms'),mw:+$('#r-mw').value,mh:+$('#r-mh').value,mf:rv('mf')}};
+const dzLines=S=>{
+  const cm=' ס״מ';let l;
+  if(S.prod==='mirror')l=[['מוצר','מראה, '+lab(MS,S.ms)],['מידות',S.ms==='round'?`קוטר ${S.mw}${cm}`:`רוחב ${S.mw}, גובה ${S.mh}${cm}`],['מסגרת',lab(MF,S.mf)]];
+  else{
+    l=[['מוצר',S.type==='bath'?'אמבטיון':'מקלחון '+lab(TY,S.type)]];
+    if(S.door)l.push(['פתיחה',lab(DR,S.door)]);
+    l.push(['מידות',S.type==='bath'?`אורך ${S.w}, גובה מחיצה ${S.h}${cm}`:S.type==='walkin'?`רוחב ${S.w}, מחיצה ${S.p}, גובה ${S.h}${cm}`:`רוחב ${S.w}, עומק ${S.p}, גובה ${S.h}${cm}`]);
+    l.push(['זכוכית',`${lab(GLS,S.glass)}, ${S.th} מ״מ`],['פרזול',lab(FNS,S.fin)]);
+  }
+  if(S.sc==='photo'&&PH.url)l.push(['הדמיה','על תמונה של החדר שלי, אצרף צילום מסך']);
+  return l;
+};
+const dzText=()=>'שלום, עיצבתי '+(rv('pd')==='mirror'?'מראה':'מקלחון')+' בהדמיה באתר ואשמח להצעת מחיר.\n'+dzLines(dzState()).map(([a,b])=>a+': '+b).join('\n');
+
+const stage=$('#stage'),svg=$('#dzs'),d3=$('#dz3');
+let R3=null,R3m=false,sp=0,drag=null;
+const HL={s0:'פינה תחתונה שמאלית של הזכוכית',s1:'פינה תחתונה ימנית של הזכוכית',s2:'פינה עליונה ימנית של הזכוכית',s3:'פינה עליונה שמאלית של הזכוכית',b0:'פינה תחתונה של הדופן הצדדית',b1:'פינה עליונה של הדופן הצדדית',m0:'פינה תחתונה שמאלית של המראה',m1:'פינה תחתונה ימנית של המראה',m2:'פינה עליונה ימנית של המראה',m3:'פינה עליונה שמאלית של המראה'};
+const hset=S=>S.prod==='mirror'?PH.Qm.map((p,i)=>['m'+i,p]):[...PH.Qs.map((p,i)=>['s'+i,p]),...(S.type==='corner'?PH.B.map((p,i)=>['b'+i,p]):[])];
+const getPt=id=>({s:PH.Qs,b:PH.B,m:PH.Qm})[id[0]][+id[1]];
+const setPt=(id,p)=>{({s:PH.Qs,b:PH.B,m:PH.Qm})[id[0]][+id[1]]=p};
+const clampN=(v,a,b)=>Math.min(b,Math.max(a,v));
+const photoDraw=S=>{
+  const cw=svg.clientWidth||700,k=Math.max(19,14*PH.vw/cw),r=Math.max(9,11*PH.vw/cw);
+  const foc=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-h]');
+  const fid=foc?foc.dataset.h:null;
+  svg.setAttribute('viewBox',`0 0 ${PH.vw} ${PH.vh.toFixed(0)}`);
+  svg.innerHTML=`<image href="${PH.url}" width="${PH.vw}" height="${PH.vh}" preserveAspectRatio="none"/>`+VZ.photo(S,{id:'pv',img:PH.url,vw:PH.vw,vh:PH.vh,Qs:PH.Qs,B:PH.B,Qm:PH.Qm,k})+
+    hset(S).map(([id,p])=>`<g data-h="${id}" tabindex="0" role="button" aria-label="${HL[id]}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle r="${(r*2.3).toFixed(1)}" fill="transparent"/><circle r="${r.toFixed(1)}" fill="#fff" stroke="#151514" stroke-width="${(r/4.5).toFixed(1)}"/></g>`).join('');
+  if(fid){const h=svg.querySelector(`[data-h="${fid}"]`);if(h)h.focus()}
+};
+const dzDraw=()=>{
+  syncProd();
+  const S=dzState();
+  ['w','p','h','mw','mh'].forEach(k=>$('#o-'+k).textContent=$('#r-'+k).value+' ס״מ');
+  $('#dzsum').innerHTML=dzLines(S).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('#dzsend').href=wa(dzText());
+  const photo=S.sc==='photo';
+  stage.classList.toggle('ph',photo&&!!PH.url);
+  $('#dzempty').hidden=!(photo&&!PH.url);
+  if(photo){
+    d3.hidden=true;svg.hidden=!PH.url;svg.style.touchAction='none';
+    $('#dznote').textContent=PH.url?'גררו את הנקודות הלבנות לפינות המקום שבו '+(S.prod==='mirror'?'תיתלה המראה.':'יעמוד המקלחון. בפינתי, שתי הנקודות השמאליות הן הדופן הצדדית.')+' לשליחת התמונה, צלמו מסך וצרפו להודעה.':'';
+    if(PH.url)photoDraw(S);
+    return;
+  }
+  svg.style.touchAction='';$('#dznote').textContent='';
+  svg.setAttribute('viewBox','0 0 1000 760');
+  if(R3){
+    svg.hidden=true;d3.hidden=false;
+    if(!R3m){R3.mount(d3,$('#dzchips'));R3m=true;setTimeout(()=>{$('#dzhint').style.opacity='0'},7000)}
+    R3.remember(S);R3.update(S);
+  }else{
+    d3.hidden=true;svg.hidden=false;
+    const cw=svg.clientWidth||700;svg.innerHTML=VZ.scene(S,{dims:true,id:'dz',k:Math.max(19,14*1000/cw)});
+  }
+};
+const sched=()=>{if(sp)return;sp=requestAnimationFrame(()=>{sp=0;dzDraw()})};
+syncType();
+const dzf=$('#dzf');
+const onF=e=>{if(e.target.id==='f-photo')return;if(e.target.name==='t')syncType();sched()};
+dzf.addEventListener('input',onF);dzf.addEventListener('change',onF);
+dzf.addEventListener('submit',e=>e.preventDefault());
+$('#dzcopy').onclick=()=>{const m=$('#dzmsg'),bad='ההעתקה לא הצליחה. אפשר לשלוח ישירות בוואטסאפ.';try{navigator.clipboard.writeText(dzText()).then(()=>m.textContent='הפרטים הועתקו.',()=>m.textContent=bad)}catch(e){m.textContent=bad}};
+$('#dzreset').onclick=()=>{if(R3)R3.resetView()};
+$('#ph-reset').onclick=()=>{phDefaults();sched()};
+$('#f-photo').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const u0=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{
+    const done=url=>{if(PH.url&&PH.url!==url&&PH.url.startsWith('blob:'))URL.revokeObjectURL(PH.url);PH.url=url;PH.vw=1000;PH.vh=Math.round(1000*im.naturalHeight/im.naturalWidth);phDefaults();$('#sc-photo').checked=true;e.target.value='';sched()};
+    try{
+      const sc=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');
+      cv.width=Math.round(im.naturalWidth*sc);cv.height=Math.round(im.naturalHeight*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+      cv.toBlob(b=>{if(b){URL.revokeObjectURL(u0);done(URL.createObjectURL(b))}else done(u0)},'image/jpeg',.9);
+    }catch(err){done(u0)}
+  };
+  im.onerror=()=>{$('#dzmsg').textContent='לא הצלחתי לפתוח את התמונה. נסו קובץ JPG או PNG.'};
+  im.src=u0;
+});
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');if(!h||rv('sc')!=='photo')return;drag=h.dataset.h;svg.setPointerCapture(e.pointerId);e.preventDefault()});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());setPt(drag,[clampN(q.x,0,PH.vw),clampN(q.y,0,PH.vh)]);sched()});
+const dEnd=()=>{drag=null};svg.addEventListener('pointerup',dEnd);svg.addEventListener('pointercancel',dEnd);
+svg.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('[data-h]');if(!h)return;const st=e.shiftKey?16:4,d={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];if(!d)return;e.preventDefault();const p=getPt(h.dataset.h);setPt(h.dataset.h,[clampN(p[0]+d[0],0,PH.vw),clampN(p[1]+d[1],0,PH.vh)]);dzDraw()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pd]');if(a){const r=$('#pd-'+a.dataset.pd);if(r)r.checked=true}});
+const dzro=new ResizeObserver(()=>{if(!$('[data-view="design"]').hidden&&(!R3||rv('sc')==='photo'))sched()});
+dzro.observe(stage);
+const HERO={prod:'shower',type:'corner',door:'hinge',w:130,p:90,h:200,glass:'clear',th:'8',fin:'gold',wall:'marble',ms:'arch',mw:80,mh:100,mf:'black'};
+const TEASE={prod:'mirror',type:'corner',door:'hinge',w:120,p:90,h:200,glass:'clear',th:'8',fin:'gold',wall:'terra',ms:'round',mw:90,mh:90,mf:'gold'};
+let heroDone=false;const hero2D=()=>{if(!heroDone){$('#hv').innerHTML=VZ.scene(HERO,{id:'hv'});$('#hv').parentNode.style.background=''}};
+setTimeout(()=>{if(!R3)hero2D()},7000);
+addEventListener('rz3fail',hero2D);
+$('#dzh').innerHTML=VZ.scene(TEASE,{id:'dh'});
+const still=(img,S,box)=>{try{const w=Math.min(1600,Math.round((box.clientWidth||700)*Math.min(devicePixelRatio||1,2)));img.src=R3.still(S,w,Math.round(w*.76));img.hidden=false}catch(e){}};
+addEventListener('rz3ready',()=>{
+  R3=window.RZ3;
+  setTimeout(()=>{
+    try{const im=$('#h3'),w=Math.min(1600,Math.round((im.parentNode.clientWidth||700)*Math.min(devicePixelRatio||1,2)));im.src=R3.hero(w,Math.round(w*.76));im.hidden=false;heroDone=true}catch(e){hero2D()}
+    setTimeout(()=>{still($('#dzh3'),TEASE,$('#dzh3').parentNode);if(!$('[data-view="design"]').hidden)sched()},60);
+  },120);
+  if(!$('[data-view="design"]').hidden)sched();
+});
+
+const views=$$('[data-view]');
+const T={home:'',projects:'עבודות',products:'מוצרים',design:'הדמיה',about:'אודות',contact:'צור קשר'};
+const route=()=>{
+  let h=decodeURIComponent(location.hash.slice(1)),v=h;
+  if(C[h]){renderCat(h);v='cat'}
+  else if(!(h in T)){h='home';v='home'}
+  if(v==='projects')renderP();
+  if(v==='design')requestAnimationFrame(dzDraw);
+  views.forEach(el=>el.hidden=el.dataset.view!==v);
+  $$('.nav [aria-current]').forEach(a=>a.removeAttribute('aria-current'));
+  const act=(v==='cat'||v==='products')?pm:$(`.nav a[href="#${h}"]`);
+  if(act)act.setAttribute('aria-current','page');
+  document.title=(v==='cat'?C[h].n+' · ':T[h]?T[h]+' · ':'')+'רוטמן מקלחונים';
+  closeMega();closeNav();
+  window.scrollTo(0,0);
+};
+addEventListener('hashchange',route);
+route();
+
+const tt=$('#tt');
+addEventListener('scroll',()=>{tt.hidden=scrollY<700},{passive:true});
+tt.onclick=()=>window.scrollTo({top:0,behavior:rm.matches?'auto':'smooth'});
+
+const sel=$('#f-service');
+sel.innerHTML='<option value="">בחירת נושא</option>'+K.map(k=>`<option>${C[k].n}</option>`).join('')+'<option>אחר</option>';
+const send=$('#send'),cf=$('#cf');
+const val=id=>$('#'+id).value.trim();
+const msg=()=>{send.href=wa(['שלום, אשמח לקבל פרטים.',val('f-name')&&'שם: '+val('f-name'),val('f-phone')&&'טלפון: '+val('f-phone'),val('f-service')&&'נושא: '+val('f-service'),val('f-msg')].filter(Boolean).join('\n'))};
+cf.addEventListener('input',msg);cf.addEventListener('change',msg);
+cf.addEventListener('submit',e=>{e.preventDefault();send.click()});
+msg();
+}
+</script>
+<script type="module" src="viz3d.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>רוטמן</title>
+<style>
+:root{
+  --r-carbon:#1F3A93; --r-carbon-soft:#E3E8F6; --r-stamp:#C2362B; --r-income:#2E6B4F;
+  --r-bg:var(--color-background-primary,#F4F6F2); --r-card:var(--color-background-secondary,#FFFFFF);
+  --r-ink:var(--color-text-primary,#1A1D1F); --r-mute:var(--color-text-secondary,#5D645F);
+  --r-rule:var(--color-border-primary,#D3D8D1);
+  --r-font:var(--font-sans,system-ui,-apple-system,"Segoe UI",Arial,sans-serif);
+}
+@media (prefers-color-scheme:dark){:root{--r-carbon-soft:rgba(120,145,230,.18)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:transparent;color:var(--r-ink);font:15px/1.5 var(--r-font)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--r-carbon);outline-offset:2px}
+.main{padding:4px 2px 8px}
+.hero{background:var(--r-carbon);color:#fff;border-radius:16px;padding:16px 18px}
+.hero .lbl{font-size:13px;opacity:.8}
+.hero .big{font-size:34px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.hero .sub{font-size:13px;opacity:.85}
+.warn{margin-top:10px;background:rgba(194,54,43,.1);color:var(--r-stamp);border-radius:10px;padding:9px 12px;font-size:13px;border:0;width:100%;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.chip{border:1px solid var(--r-rule);background:var(--r-card);color:var(--r-ink);border-radius:999px;padding:5px 12px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--r-carbon);border-color:var(--r-carbon);color:#fff}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:14px 4px 6px;font-size:14px}
+.sec b{font-size:15px}
+.sec span{color:var(--r-mute);font-variant-numeric:tabular-nums}
+.slip{display:flex;align-items:center;gap:10px;background:var(--r-card);border:1px solid transparent;border-radius:14px;padding:11px 12px;margin-bottom:6px}
+.slip.on{border-color:var(--r-carbon);background:var(--r-carbon-soft)}
+.pick{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--r-rule);background:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;padding:0}
+.slip.on .pick{background:var(--r-carbon);border-color:var(--r-carbon)}
+.tile{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800}
+.body{flex:1;min-width:0}
+.who{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:12.5px;color:var(--r-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
+.tag{font-size:11px;font-weight:700;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;color:var(--r-stamp)}
+.tag.q{color:var(--r-mute)}
+.amt{text-align:left;white-space:nowrap}
+.amt b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.amt small{font-size:11.5px;color:var(--r-mute)}
+.amt small.inc{color:var(--r-income)}
+.link{border:0;background:none;color:var(--r-carbon);font-weight:700;font-size:12.5px;padding:0}
+.bar{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;background:var(--r-ink);color:var(--r-bg);border-radius:14px;padding:10px 12px;margin-top:10px}
+.bar .t{flex:1;font-weight:600;font-size:14px}
+.btn{border:0;border-radius:10px;padding:8px 14px;font-weight:700;background:#fff;color:#1A1D1F}
+.btn.q{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.35)}
+.empty{background:var(--r-card);border-radius:14px;padding:18px;text-align:center;color:var(--r-mute)}
+.note{font-size:12px;color:var(--r-mute);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="main" id="main">
+  <div class="empty" id="loading">טוען את החשבוניות…</div>
+  <div id="view" hidden>
+    <div class="hero">
+      <div class="lbl" id="period"></div>
+      <div class="big" id="total"></div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <button class="warn" id="warn" hidden></button>
+    <div class="chips" role="group" aria-label="סינון">
+      <button class="chip" data-f="all" aria-pressed="true">הכל</button>
+      <button class="chip" data-f="expense" aria-pressed="false">הוצאות</button>
+      <button class="chip" data-f="income" aria-pressed="false">הכנסות</button>
+      <button class="chip" data-f="alloc" aria-pressed="false">חסר מספר הקצאה</button>
+    </div>
+    <div id="list"></div>
+    <div class="bar" id="bar" hidden>
+      <div class="t" id="selText"></div>
+      <button class="btn q" id="csv">טבלה לאקסל</button>
+      <button class="btn" id="send">שליחה</button>
+    </div>
+    <p class="note">רוטמן לא שומר את החשבוניות. הן נשארות במייל שלך.</p>
+  </div>
+</div>
+<script>/*__APP__*/</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ import * as Sharing from 'expo-sharing';
 import { File, Paths } from 'expo-file-system';
 import { ShareIntentProvider, useShareIntentContext } from 'expo-share-intent';
 
-import { C, fmtDate, ils, monthName, row, rtl } from './src/theme';
+import { C, fmtDate, ils, monthName, row, rtl, shortDate } from './src/theme';
 import { db, deleteFile, storeBase64, uid, type Contact, type Invoice, type SendLog, type Settings } from './src/storage';
 import { PdfReader, type PdfReaderHandle } from './src/PdfReader';
 import { fromLocalFile, gmailConnect, gmailDisconnect, gmailReady, gmailScan, whatsappConnect, whatsappScan, type Incoming } from './src/sources';
@@ -278,13 +278,14 @@ function Main() {
                   <Text style={[rtl, s.warnText]}>{missingAlloc === 1 ? 'חשבונית אחת' : `${missingAlloc} חשבוניות`} מעל 5,000 ₪ בלי מספר הקצאה. כדאי לבקש מהספק.</Text>
                 </Pressable>
               )}
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[row, s.chips]} style={{ transform: [{ scaleX: 1 }] }}>
-                {([['all', 'הכל'], ['unsent', 'לא נשלחו'], ['expense', 'הוצאות'], ['income', 'הכנסות'], ['alloc', 'חסר מספר הקצאה']] as [Filter, string][]).map(([k, label]) => (
-                  <Pressable key={k} onPress={() => setFilter(k)} style={[s.chip, filter === k && s.chipOn]}>
+              <View style={[row, s.chips]}>
+                {([['all', 'הכל'], ['unsent', 'לא נשלחו'], ['expense', 'הוצאות'], ['income', 'הכנסות']] as [Filter, string][]).map(([k, label]) => (
+                  <Pressable key={k} onPress={() => setFilter(k)} style={[s.chip, filter === k && s.chipOn]} accessibilityRole="button" accessibilityState={{ selected: filter === k }}>
                     <Text style={[s.chipText, filter === k && { color: '#fff' }]}>{label}</Text>
                   </Pressable>
                 ))}
-              </ScrollView>
+                {filter === 'alloc' && <Pressable onPress={() => setFilter('all')} style={[s.chip, s.chipOn]}><Text style={[s.chipText, { color: '#fff' }]}>חסר מספר הקצאה ✕</Text></Pressable>}
+              </View>
             </View>
           }
           renderSectionHeader={({ section }) => (
@@ -307,7 +308,7 @@ function Main() {
             color={C.gmail} letter="G" title="Gmail"
             status={settings.gmailEmail ? `מחובר: ${settings.gmailEmail}` : gmailReady ? 'לא מחובר' : 'החיבור יופעל בקרוב'}
             detail="קורא רק הודעות עם קובץ PDF ומילים כמו חשבונית, קבלה או invoice. הרשאה לקריאה בלבד."
-            action={settings.gmailEmail ? 'ניתוק' : 'חיבור Gmail'}
+            action={settings.gmailEmail ? 'ניתוק' : 'חיבור Gmail'} quiet={!!settings.gmailEmail}
             disabled={!gmailReady && !settings.gmailEmail}
             onPress={async () => {
               if (settings.gmailEmail) { await gmailDisconnect(); await saveSettings({ gmailEmail: undefined }); say('Gmail נותק, וההרשאה בוטלה.'); return; }
@@ -320,7 +321,7 @@ function Main() {
               color={C.whatsapp} letter="W" title="תיקיית וואטסאפ"
               status={settings.whatsappDir ? 'מחובר' : 'לא מחובר'}
               detail='ייפתח בורר התיקיות של אנדרואיד על "WhatsApp Documents". מאשרים "שימוש בתיקייה הזו", והאפליקציה תקרא משם רק קובצי PDF.'
-              action={settings.whatsappDir ? 'ניתוק' : 'חיבור התיקייה'}
+              action={settings.whatsappDir ? 'ניתוק' : 'חיבור התיקייה'} quiet={!!settings.whatsappDir}
               onPress={async () => {
                 if (settings.whatsappDir) { await saveSettings({ whatsappDir: undefined }); say('התיקייה נותקה.'); return; }
                 const uri = await whatsappConnect();
@@ -410,7 +411,7 @@ function Slip({ inv, picked, onPick, onOpen }: { inv: Invoice; picked: boolean; 
       <View style={[s.tile, { backgroundColor: src.c }]}><Text style={s.tileText}>{src.l}</Text></View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={[rtl, s.vendor]} numberOfLines={1}>{inv.vendor}</Text>
-        <Text style={[rtl, s.meta]} numberOfLines={1}>{inv.type || 'מסמך'}{inv.number ? ` ${inv.number}` : ''} · {fmtDate(inv.date)}</Text>
+        <Text style={[rtl, s.meta]} numberOfLines={1}>{shortDate(inv.date)} · {inv.type || 'מסמך'}{inv.number ? ` ${inv.number}` : ''}</Text>
         <View style={[row, { gap: 6, marginTop: 4 }]}>
           {!!inv.sentTo.length && <Text style={s.stamp}>נשלח ל{inv.sentTo[0]}</Text>}
           {inv.needsAlloc && <Text style={[s.stamp, { borderColor: C.stamp, color: C.stamp }]}>חסר מספר הקצאה</Text>}
@@ -439,7 +440,7 @@ function Empty({ onConnect, onPick, hasAny }: { onConnect: () => void; onPick: (
   );
 }
 
-function SourceCard(p: { color: string; letter: string; title: string; status: string; detail: string; action: string; onPress: () => void; disabled?: boolean }) {
+function SourceCard(p: { color: string; letter: string; title: string; status: string; detail: string; action: string; onPress: () => void; disabled?: boolean; quiet?: boolean }) {
   return (
     <View style={s.card}>
       <View style={[row, { gap: 12 }]}>
@@ -450,21 +451,22 @@ function SourceCard(p: { color: string; letter: string; title: string; status: s
         </View>
       </View>
       <Text style={[rtl, s.p, { marginTop: 10 }]}>{p.detail}</Text>
-      <Pressable style={[s.btn, { marginTop: 12, alignSelf: 'flex-end' }, p.disabled && { opacity: 0.45 }]} onPress={p.onPress} disabled={p.disabled}>
-        <Text style={s.btnText}>{p.action}</Text>
+      <Pressable style={[p.quiet ? s.btnGhost : s.btn, { marginTop: 12, alignSelf: 'flex-end' }, p.disabled && { opacity: 0.45 }]} onPress={p.onPress} disabled={p.disabled}>
+        <Text style={p.quiet ? s.btnGhostText : s.btnText}>{p.action}</Text>
       </Pressable>
     </View>
   );
 }
 
-function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+function Sheet({ title, onClose, children, footer }: { title: string; onClose: () => void; children: React.ReactNode; footer?: React.ReactNode }) {
   return (
     <Modal transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={s.backdrop} onPress={onClose} />
       <View style={s.sheet}>
         <View style={s.grip} />
         <Text style={[rtl, s.h2]}>{title}</Text>
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 24 }}>{children}</ScrollView>
+        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 16 }}>{children}</ScrollView>
+        {footer && <View style={[row, s.sheetFoot]}>{footer}</View>}
       </View>
     </Modal>
   );
@@ -493,7 +495,11 @@ function EditSheet({ inv, onClose, onSave, onDelete }: { inv: Invoice; onClose: 
       needsAlloc: /חשבונית מס/.test(f.type) && !f.allocation.trim() && !!total && total / 1.18 > 5000 });
   };
   return (
-    <Sheet title="פרטי המסמך" onClose={onClose}>
+    <Sheet title="פרטי המסמך" onClose={onClose} footer={<>
+      <Pressable style={s.btn} onPress={save}><Text style={s.btnText}>שמירה</Text></Pressable>
+      <Pressable style={s.btnGhost} onPress={() => Sharing.shareAsync(inv.fileUri, { mimeType: inv.mimeType })}><Text style={s.btnGhostText}>פתיחת הקובץ</Text></Pressable>
+      <Pressable style={s.btnDanger} onPress={() => onDelete(inv)}><Text style={s.btnDangerText}>מחיקה</Text></Pressable>
+    </>}>
       <View style={[row, s.big]}>
         <Text style={s.bigAmount}>{ils(n(f.total))}</Text>
       </View>
@@ -509,11 +515,6 @@ function EditSheet({ inv, onClose, onSave, onDelete }: { inv: Invoice; onClose: 
       <Field label="מספר מסמך" value={f.number} onChange={(v) => setF({ ...f, number: v })} keyboard="number-pad" ltr />
       <Field label="מספר הקצאה" value={f.allocation} onChange={(v) => setF({ ...f, allocation: v })} keyboard="number-pad" ltr />
       <Text style={[rtl, s.cardSub, { marginTop: 10 }]}>{inv.fileName}</Text>
-      <View style={[row, { gap: 10, marginTop: 18, flexWrap: 'wrap' }]}>
-        <Pressable style={s.btn} onPress={save}><Text style={s.btnText}>שמירה</Text></Pressable>
-        <Pressable style={s.btnGhost} onPress={() => Sharing.shareAsync(inv.fileUri, { mimeType: inv.mimeType })}><Text style={s.btnGhostText}>פתיחת הקובץ</Text></Pressable>
-        <Pressable style={s.btnDanger} onPress={() => onDelete(inv)}><Text style={s.btnDangerText}>מחיקה</Text></Pressable>
-      </View>
     </Sheet>
   );
 }
@@ -525,7 +526,10 @@ function SendSheet({ count, contacts, onClose, onMail, onShare, onAddPerson }: {
   const [csv, setCsv] = useState(true);
   const [note, setNote] = useState('');
   return (
-    <Sheet title={count === 1 ? 'שליחת חשבונית' : `שליחת ${count} חשבוניות`} onClose={onClose}>
+    <Sheet title={count === 1 ? 'שליחת חשבונית' : `שליחת ${count} חשבוניות`} onClose={onClose} footer={<>
+      <Pressable style={[s.btn, { flex: 1, alignItems: 'center' }]} onPress={() => onMail(contacts.filter((c) => to.has(c.id)), csv, note)}><Text style={s.btnText}>פתיחת המייל עם הקבצים</Text></Pressable>
+      <Pressable style={s.btnGhost} onPress={onShare}><Text style={s.btnGhostText}>וואטסאפ</Text></Pressable>
+    </>}>
       <Text style={[rtl, s.p]}>בוחרים נמען. המייל ייפתח עם הנמען, הנושא והקבצים מצורפים, ונשאר רק ללחוץ "שלח".</Text>
       {contacts.map((c) => {
         const on = to.has(c.id);
@@ -545,10 +549,6 @@ function SendSheet({ count, contacts, onClose, onMail, onShare, onAddPerson }: {
         <Switch value={csv} onValueChange={setCsv} trackColor={{ true: C.carbon, false: C.rule }} />
       </View>
       <Field label="הודעה (לא חובה)" value={note} onChange={setNote} />
-      <View style={[row, { gap: 10, marginTop: 18 }]}>
-        <Pressable style={s.btn} onPress={() => onMail(contacts.filter((c) => to.has(c.id)), csv, note)}><Text style={s.btnText}>פתיחת המייל עם הקבצים</Text></Pressable>
-        <Pressable style={s.btnGhost} onPress={onShare}><Text style={s.btnGhostText}>וואטסאפ</Text></Pressable>
-      </View>
     </Sheet>
   );
 }
@@ -585,7 +585,7 @@ const s = StyleSheet.create({
 
   warn: { marginHorizontal: 16, marginTop: 12, backgroundColor: '#FBE9E7', borderRadius: 12, padding: 12 },
   warnText: { color: C.stamp, fontSize: 14 },
-  chips: { gap: 8, paddingHorizontal: 16, paddingVertical: 14 },
+  chips: { gap: 8, paddingHorizontal: 16, paddingVertical: 14, flexWrap: 'wrap' },
   chip: { borderWidth: 1, borderColor: C.rule, backgroundColor: C.slip, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
   chipOn: { backgroundColor: C.carbon, borderColor: C.carbon },
   chipText: { color: C.body, fontSize: 14 },
@@ -635,7 +635,8 @@ const s = StyleSheet.create({
   tabText: { fontSize: 14, color: C.mute },
 
   backdrop: { flex: 1, backgroundColor: 'rgba(26,29,31,0.45)' },
-  sheet: { backgroundColor: C.slip, borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 20, maxHeight: '88%' },
+  sheet: { backgroundColor: C.slip, borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 20, paddingBottom: 28, maxHeight: '90%' },
+  sheetFoot: { gap: 10, paddingTop: 12, borderTopWidth: 1, borderTopColor: C.rule, flexWrap: 'wrap' },
   grip: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: C.rule, marginBottom: 12 },
   big: { justifyContent: 'flex-start', marginBottom: 4 },
   bigAmount: { fontSize: 34, fontWeight: '800', color: C.ink, fontVariant: ['tabular-nums'] },

@@ -24,8 +24,9 @@ export const row = { flexDirection: 'row-reverse' as const, alignItems: 'center'
 export const ils = (n: number | null | undefined) =>
   n == null || isNaN(n as number)
     ? '—'
-    : '₪' + Number(n).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    : '₪' + Number(n).toLocaleString('he-IL', Number.isInteger(Number(n)) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+export const shortDate = (iso?: string | null) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}` : 'בלי תאריך');
 export const fmtDate = (iso?: string | null) => (iso ? iso.split('-').reverse().join('.') : 'בלי תאריך');
 
 const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];

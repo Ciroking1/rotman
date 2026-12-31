@@ -6,6 +6,8 @@ export const C = {
   body: '#2F3432',
   mute: '#5D645F',
   rule: '#D3D8D1',
+  control: '#868E88', // גבול של תיבות סימון ושדות: ניגודיות 3:1 לפחות
+  stampInk: '#A82D23', // טקסט אזהרה על רקע ורוד
   carbon: '#1F3A93',
   carbonInk: '#152A6E',
   carbonSoft: '#E3E8F6',

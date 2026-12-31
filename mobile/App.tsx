@@ -376,7 +376,7 @@ function Main() {
         </View>
       ) : null}
 
-      <View style={[row, s.tabs]}>
+      <View style={[row, s.tabs]} accessibilityRole="tablist">
         {([['inv', 'חשבוניות'], ['src', 'מקורות'], ['ppl', 'נמענים'], ['log', 'נשלחו']] as [Tab, string][]).map(([k, label]) => (
           <Pressable key={k} style={s.tab} onPress={() => setTab(k)} accessibilityRole="tab" accessibilityState={{ selected: tab === k }}>
             <View style={[s.tabDot, tab === k && { backgroundColor: C.carbon }]} />
@@ -404,11 +404,14 @@ const SRC = { gmail: { c: C.gmail, l: 'G' }, whatsapp: { c: C.whatsapp, l: 'W' }
 function Slip({ inv, picked, onPick, onOpen }: { inv: Invoice; picked: boolean; onPick: () => void; onOpen: () => void }) {
   const src = SRC[inv.source];
   return (
-    <Pressable onPress={onOpen} onLongPress={onPick} style={[row, s.slip, picked && s.slipPicked]} accessibilityLabel={`${inv.vendor}, ${ils(inv.total)}`}>
-      <Pressable onPress={onPick} hitSlop={12} style={[s.pick, picked && s.pickOn]} accessibilityRole="checkbox" accessibilityState={{ checked: picked }}>
+    <View style={[row, s.slip, picked && s.slipPicked]}>
+      <Pressable onPress={onPick} hitSlop={12} style={[s.pick, picked && s.pickOn]} accessibilityRole="checkbox" accessibilityState={{ checked: picked }} accessibilityLabel={`בחירת ${inv.vendor}`}>
         {picked && <Text style={s.pickMark}>✓</Text>}
       </Pressable>
-      <View style={[s.tile, { backgroundColor: src.c }]}><Text style={s.tileText}>{src.l}</Text></View>
+      <Pressable onPress={onOpen} onLongPress={onPick} style={[row, { flex: 1, gap: 12 }]} accessibilityRole="button"
+        accessibilityLabel={`${inv.vendor}, ${ils(inv.total)}, ${inv.direction === 'income' ? 'הכנסה' : 'הוצאה'}, ${fmtDate(inv.date)}${inv.sentTo.length ? ', נשלח' : ''}${inv.needsAlloc ? ', חסר מספר הקצאה' : ''}`}
+        accessibilityHint="פותח את פרטי המסמך">
+      <View style={[s.tile, { backgroundColor: src.c }]} importantForAccessibility="no-hide-descendants"><Text style={s.tileText}>{src.l}</Text></View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={[rtl, s.vendor]} numberOfLines={1}>{inv.vendor}</Text>
         <Text style={[rtl, s.meta]} numberOfLines={1}>{shortDate(inv.date)} · {inv.type || 'מסמך'}{inv.number ? ` ${inv.number}` : ''}</Text>
@@ -422,7 +425,8 @@ function Slip({ inv, picked, onPick, onOpen }: { inv: Invoice; picked: boolean; 
         <Text style={s.amount}>{ils(inv.total)}</Text>
         <Text style={[s.dir, inv.direction === 'income' && { color: C.income }]}>{inv.direction === 'income' ? 'הכנסה' : 'הוצאה'}</Text>
       </View>
-    </Pressable>
+      </Pressable>
+    </View>
   );
 }
 
@@ -476,7 +480,7 @@ function Field({ label, value, onChange, keyboard, ltr }: { label: string; value
   return (
     <View style={{ marginTop: 12 }}>
       <Text style={[rtl, s.label]}>{label}</Text>
-      <TextInput value={value} onChangeText={onChange} keyboardType={keyboard} style={[s.input, ltr ? { textAlign: 'left' } : rtl]} placeholderTextColor={C.mute} />
+      <TextInput accessibilityLabel={label} value={value} onChangeText={onChange} keyboardType={keyboard} style={[s.input, ltr ? { textAlign: 'left' } : rtl]} placeholderTextColor={C.mute} />
     </View>
   );
 }
@@ -506,7 +510,7 @@ function EditSheet({ inv, onClose, onSave, onDelete }: { inv: Invoice; onClose: 
       <Field label="שם העסק" value={f.vendor} onChange={(v) => setF({ ...f, vendor: v })} />
       <View style={[row, s.switchRow]}>
         <Text style={[rtl, s.label, { flex: 1 }]}>זו הכנסה (לא הוצאה)</Text>
-        <Switch value={f.income} onValueChange={(v) => setF({ ...f, income: v })} trackColor={{ true: C.income, false: C.rule }} />
+        <Switch accessibilityLabel="זו הכנסה" value={f.income} onValueChange={(v) => setF({ ...f, income: v })} trackColor={{ true: C.income, false: C.rule }} />
       </View>
       <Field label="סכום כולל" value={f.total} onChange={(v) => setF({ ...f, total: v })} keyboard="decimal-pad" ltr />
       <Field label="מע״מ" value={f.vat} onChange={(v) => setF({ ...f, vat: v })} keyboard="decimal-pad" ltr />
@@ -546,7 +550,7 @@ function SendSheet({ count, contacts, onClose, onMail, onShare, onAddPerson }: {
       <Pressable onPress={onAddPerson} style={{ marginTop: 8 }}><Text style={[rtl, s.link]}>+ הוספת נמען</Text></Pressable>
       <View style={[row, s.switchRow]}>
         <Text style={[rtl, s.label, { flex: 1 }]}>לצרף טבלת סיכום (נפתחת באקסל)</Text>
-        <Switch value={csv} onValueChange={setCsv} trackColor={{ true: C.carbon, false: C.rule }} />
+        <Switch accessibilityLabel="לצרף טבלת סיכום" value={csv} onValueChange={setCsv} trackColor={{ true: C.carbon, false: C.rule }} />
       </View>
       <Field label="הודעה (לא חובה)" value={note} onChange={setNote} />
     </Sheet>
@@ -584,7 +588,7 @@ const s = StyleSheet.create({
   heroBtnText: { color: C.carbon, fontWeight: '700', fontSize: 16 },
 
   warn: { marginHorizontal: 16, marginTop: 12, backgroundColor: '#FBE9E7', borderRadius: 12, padding: 12 },
-  warnText: { color: C.stamp, fontSize: 14 },
+  warnText: { color: C.stampInk, fontSize: 14 },
   chips: { gap: 8, paddingHorizontal: 16, paddingVertical: 14, flexWrap: 'wrap' },
   chip: { borderWidth: 1, borderColor: C.rule, backgroundColor: C.slip, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
   chipOn: { backgroundColor: C.carbon, borderColor: C.carbon },
@@ -596,7 +600,7 @@ const s = StyleSheet.create({
 
   slip: { gap: 12, marginHorizontal: 16, marginBottom: 8, backgroundColor: C.slip, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: 'transparent' },
   slipPicked: { borderColor: C.carbon, backgroundColor: C.carbonSoft },
-  pick: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: C.rule, alignItems: 'center', justifyContent: 'center' },
+  pick: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: C.control, alignItems: 'center', justifyContent: 'center' },
   pickOn: { backgroundColor: C.carbon, borderColor: C.carbon },
   pickMark: { color: '#fff', fontSize: 14, fontWeight: '800' },
   tile: { width: 38, height: 38, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
@@ -641,7 +645,7 @@ const s = StyleSheet.create({
   big: { justifyContent: 'flex-start', marginBottom: 4 },
   bigAmount: { fontSize: 34, fontWeight: '800', color: C.ink, fontVariant: ['tabular-nums'] },
   label: { fontSize: 13, color: C.mute, marginBottom: 4 },
-  input: { borderWidth: 1, borderColor: C.rule, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16, color: C.ink, backgroundColor: C.paper },
+  input: { borderWidth: 1, borderColor: C.control, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16, color: C.ink, backgroundColor: C.paper },
   switchRow: { marginTop: 14, gap: 10 },
 
   busy: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(244,246,242,0.92)', alignItems: 'center', justifyContent: 'center', gap: 14 },

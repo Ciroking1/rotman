@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "רוטמן",
+    "slug": "rotman",
+    "scheme": "rotman",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F4F6F2"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.rotman.invoices"
+    },
+    "android": {
+      "package": "com.rotman.invoices",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#1F3A93",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [],
+      "blockedPermissions": ["android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.SYSTEM_ALERT_WINDOW"],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-share-intent",
+        {
+          "androidIntentFilters": ["application/pdf", "image/*"],
+          "androidMultiIntentFilters": ["application/pdf", "image/*"],
+          "disableIOS": true
+        }
+      ],
+      "@react-native-google-signin/google-signin"
+    ],
+    "extra": {
+      "googleWebClientId": ""
+    }
+  }
+}

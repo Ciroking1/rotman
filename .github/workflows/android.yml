@@ -1,0 +1,63 @@
+# בונה את קובץ ההתקנה לאנדרואיד בשרתים של GitHub, בחינם, ומפרסם אותו להורדה.
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['mobile/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install
+        run: npm ci
+
+      - name: Generate the Android project
+        run: npx expo prebuild --platform android --no-install
+        env:
+          CI: 1
+
+      - name: Build the APK
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Name the file
+        run: cp android/app/build/outputs/apk/release/app-release.apk rotman.apk
+
+      - name: Publish for download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: רוטמן לאנדרואיד (גרסת ניסיון)
+          prerelease: true
+          make_latest: false
+          body: |
+            גרסת ניסיון של רוטמן לאנדרואיד, נבנתה אוטומטית מהקוד בתיקייה mobile.
+            להתקנה: מורידים את rotman.apk בטלפון, פותחים אותו ומאשרים התקנה ממקור זה.
+          files: mobile/rotman.apk
